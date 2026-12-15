@@ -263,6 +263,20 @@ p, h1, h2, h3, h4 {
   border-style: dashed;
 }
 
+.project-card h3 {
+  margin-bottom: 10px;
+}
+
+.project-link {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
 /* Timeline */
 .timeline-item {
   max-width: 720px;
