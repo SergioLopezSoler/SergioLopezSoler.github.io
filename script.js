@@ -253,7 +253,9 @@
 
   var idioma = guardado === "en" ? "en" : "es";
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var punteroFino = !reduceMotion && !!window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var tienePunteroFino = !!(window.matchMedia && window.matchMedia("(any-pointer: fine), (pointer: fine), (hover: hover)").matches);
+  var soloTacto = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches && !tienePunteroFino);
+  var efectosPuntero = !reduceMotion && !soloTacto;
   var gsap = window.gsap || null;
   var ScrollTrigger = window.ScrollTrigger || null;
   var gsapActivo = !!(gsap && ScrollTrigger && !reduceMotion);
@@ -521,7 +523,7 @@
   var cursorDot = document.getElementById("cursor-dot");
   var cursorRing = document.getElementById("cursor-ring");
   var parallaxEls = seleccionar("[data-parallax]");
-  var efectosPuntero = punteroFino && (cursorDot || cursorRing || parallaxEls.length > 0);
+  var efectosActivos = efectosPuntero && (cursorDot || cursorRing || parallaxEls.length > 0);
   var px = window.innerWidth / 2;
   var py = window.innerHeight / 2;
   var rx = px;
@@ -533,8 +535,8 @@
   function animarPuntero() {
     rx += (px - rx) * 0.18;
     ry += (py - ry) * 0.18;
-    sx += ((px / window.innerWidth - 0.5) * 2 - sx) * 0.08;
-    sy += ((py / window.innerHeight - 0.5) * 2 - sy) * 0.08;
+    sx += ((px / window.innerWidth - 0.5) * 2 - sx) * 0.14;
+    sy += ((py / window.innerHeight - 0.5) * 2 - sy) * 0.14;
 
     if (cursorDot) cursorDot.style.transform = "translate3d(" + px + "px," + py + "px,0) translate(-50%,-50%)";
     if (cursorRing) cursorRing.style.transform = "translate3d(" + rx + "px," + ry + "px,0) translate(-50%,-50%)";
@@ -543,21 +545,23 @@
       var fuerza = parseFloat(elemento.getAttribute("data-parallax")) || 0;
       elemento.style.setProperty("--mx", (-sx * fuerza).toFixed(2) + "px");
       elemento.style.setProperty("--my", (-sy * fuerza).toFixed(2) + "px");
+      elemento.style.setProperty("--mr", (-sx * fuerza * 0.06).toFixed(2) + "deg");
     });
 
     frame = window.requestAnimationFrame(animarPuntero);
   }
 
   function pausarPuntero() {
-    document.body.classList.remove("cursor-activo");
+    document.body.classList.remove("cursor-activo", "cursor-press");
     if (frame) {
       window.cancelAnimationFrame(frame);
       frame = null;
     }
   }
 
-  if (efectosPuntero) {
-    document.addEventListener("mousemove", function (evento) {
+  if (efectosActivos) {
+    var eventoMovimiento = "onpointermove" in window ? "pointermove" : "mousemove";
+    document.addEventListener(eventoMovimiento, function (evento) {
       px = evento.clientX;
       py = evento.clientY;
       document.body.classList.add("cursor-activo");
@@ -570,6 +574,15 @@
 
       if (!frame) frame = window.requestAnimationFrame(animarPuntero);
     }, { passive: true });
+
+    function presionar(presionado) {
+      document.body.classList.toggle("cursor-press", presionado);
+    }
+    document.addEventListener("pointerdown", function () { presionar(true); });
+    document.addEventListener("pointerup", function () { presionar(false); });
+    document.addEventListener("pointercancel", function () { presionar(false); });
+    document.addEventListener("mousedown", function () { presionar(true); });
+    document.addEventListener("mouseup", function () { presionar(false); });
 
     document.documentElement.addEventListener("mouseleave", pausarPuntero);
     document.documentElement.addEventListener("mouseenter", function () {
@@ -591,17 +604,16 @@
       .from(".hero-subtitle", { y: 22, opacity: 0, duration: 0.8 }, "-=0.68")
       .from(".hero-text", { y: 22, opacity: 0, duration: 0.8 }, "-=0.62")
       .from(".hero-meta", { y: 18, opacity: 0, duration: 0.7 }, "-=0.58")
-      .from(".hero-badge", { y: 14, opacity: 0, duration: 0.6, stagger: 0.08 }, "-=0.46")
       .from(".hero-actions .btn", { y: 18, opacity: 0, duration: 0.7, stagger: 0.1 }, "-=0.44")
       .from(".scroll-indicator", { opacity: 0, duration: 0.7 }, "-=0.3");
 
     gsap.from(".hero-bg-image", { scale: 1.2, opacity: 0.25, duration: 2.4, ease: "power2.out" });
-    gsap.from(".hero-orb", { scale: 0.5, opacity: 0, duration: 1.8, stagger: 0.18, ease: "power2.out" });
 
     seleccionar(".reveal").forEach(function (seccion) {
       gsap.from(seccion, {
-        y: 38,
+        y: 54,
         opacity: 0,
+        scale: 0.985,
         duration: 0.9,
         ease: "power3.out",
         scrollTrigger: { trigger: seccion, start: "top 88%", once: true }
@@ -610,7 +622,7 @@
 
     seleccionar(".section-head").forEach(function (head) {
       gsap.from(Array.prototype.slice.call(head.children), {
-        y: 18,
+        y: 26,
         opacity: 0,
         duration: 0.7,
         stagger: 0.09,
@@ -621,8 +633,9 @@
 
     seleccionar(".grid-3, .contact-links").forEach(function (grid) {
       gsap.from(Array.prototype.slice.call(grid.children), {
-        y: 26,
+        y: 34,
         opacity: 0,
+        scale: 0.96,
         duration: 0.8,
         stagger: 0.1,
         ease: "power3.out",
@@ -632,7 +645,7 @@
 
     seleccionar(".timeline").forEach(function (linea) {
       gsap.from(Array.prototype.slice.call(linea.children), {
-        x: -22,
+        x: -34,
         opacity: 0,
         duration: 0.8,
         stagger: 0.14,
@@ -655,7 +668,7 @@
 
     seleccionar(".project-body, .interest-copy").forEach(function (bloque) {
       gsap.from(Array.prototype.slice.call(bloque.children), {
-        y: 18,
+        y: 24,
         opacity: 0,
         duration: 0.75,
         stagger: 0.08,
@@ -667,7 +680,8 @@
     var galeriaEl = document.getElementById("galeria");
     if (galeriaEl) {
       gsap.from(Array.prototype.slice.call(galeriaEl.children), {
-        scale: 0.94,
+        y: 24,
+        scale: 0.88,
         opacity: 0,
         duration: 0.85,
         stagger: 0.1,
@@ -677,17 +691,15 @@
     }
 
     var scrollHero = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
-    gsap.to(".hero-bg-image", { yPercent: 12, ease: "none", scrollTrigger: scrollHero });
-    gsap.to(".orb-1", { y: -90, x: 24, ease: "none", scrollTrigger: scrollHero });
-    gsap.to(".orb-2", { y: 70, x: -18, ease: "none", scrollTrigger: scrollHero });
+    gsap.to(".hero-bg-image", { yPercent: 16, ease: "none", scrollTrigger: scrollHero });
 
-    if (punteroFino) {
+    if (efectosPuntero) {
       seleccionar(".magnet").forEach(function (boton) {
         boton.addEventListener("mousemove", function (evento) {
           var rect = boton.getBoundingClientRect();
           var dx = evento.clientX - (rect.left + rect.width / 2);
           var dy = evento.clientY - (rect.top + rect.height / 2);
-          gsap.to(boton, { x: dx * 0.22, y: dy * 0.3, duration: 0.4, ease: "power3.out" });
+          gsap.to(boton, { x: dx * 0.32, y: dy * 0.4, duration: 0.4, ease: "power3.out" });
         });
         boton.addEventListener("mouseleave", function () {
           gsap.to(boton, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)" });
@@ -700,8 +712,8 @@
           var nx = (evento.clientX - rect.left) / rect.width - 0.5;
           var ny = (evento.clientY - rect.top) / rect.height - 0.5;
           gsap.to(tarjeta, {
-            rotationY: nx * 8,
-            rotationX: ny * -8,
+            rotationY: nx * 11,
+            rotationX: ny * -11,
             transformPerspective: 900,
             duration: 0.45,
             ease: "power2.out"

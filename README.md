@@ -2,7 +2,7 @@
 
 Portfolio personal de Sergio López Soler publicado con GitHub Pages.
 
-Sitio estático con HTML semántico, CSS y JavaScript vanilla, animado con GSAP 3.15.1 y ScrollTrigger servidos localmente desde `vendor/`. Incluye portada cinematográfica, banda de habilidades, línea temporal, proyectos, galería con lightbox, traducción ES/EN, cursor decorativo y parallax inverso del puntero.
+Sitio estático con HTML semántico, CSS y JavaScript vanilla, animado con GSAP 3.15.1 y ScrollTrigger servidos localmente desde `vendor/`. Paleta oscura y lujosa en dorado, sin fondos blancos. Incluye portada cinematográfica, banda de habilidades, línea temporal, proyectos, galería con lightbox, traducción ES/EN, cursor decorativo y parallax inverso del puntero.
 
 ## Estructura
 
@@ -29,7 +29,7 @@ sitemap.xml
 
 - Puntero nativo del sistema más un punto de color y un aro transparente decorativos que lo siguen con suavidad.
 - Las imágenes de fondo y las destacadas se desplazan en dirección contraria al puntero (`data-parallax`).
-- Animaciones con GSAP/ScrollTrigger: portada, revelados al hacer scroll, tarjetas, líneas temporales, galería y clips de imagen.
+- Animaciones con GSAP/ScrollTrigger: portada, revelados al hacer scroll, tarjetas, líneas temporales, galería y clips de imagen, más movimiento ambiental continuo de fondos, orbes y distinción de la banda.
 - Botones magnéticos y tarjetas con inclinación sutil al pasar el ratón.
 - Galería con lightbox y fundido; navegación con teclado (`Esc` y flechas).
 - Si GSAP no carga, se mantiene una versión funcional con `IntersectionObserver`.
