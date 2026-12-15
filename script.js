@@ -1,161 +1,721 @@
 (function () {
-  'use strict';
+  "use strict";
 
-  var header = document.getElementById('site-header');
-  var menu = document.getElementById('menu-principal');
-  var menuToggle = document.getElementById('menu-toggle');
-  var progress = document.getElementById('scroll-progress');
-  var year = document.getElementById('year');
+  var textos = {
+    es: {
+      title: "Sergio López Soler | Ingeniería Informática",
+      metaDesc: "Portfolio personal de Sergio López Soler: proyectos, formación, experiencias y aficiones de Ingeniería Informática en la Universidad de Almería.",
+      ogTitle: "Sergio López Soler | Ingeniería Informática",
+      ogDesc: "Proyectos, formación y experiencias de un estudiante de Ingeniería Informática en la UAL.",
+      langLabel: "Switch to English",
+      langCode: "EN",
+      skip: "Saltar al contenido",
+      menuOpen: "Abrir menú",
+      menuClose: "Cerrar menú",
+      navInicio: "Inicio",
+      navSobre: "Sobre mí",
+      navTrayectoria: "Trayectoria",
+      navHabilidades: "Habilidades",
+      navProyectos: "Proyectos",
+      navExperiencias: "Experiencias y aficiones",
+      navContacto: "Contacto",
+      heroBadges: "Reconocimientos y proyectos",
+      heroEyebrow: "Hola, soy",
+      heroSubtitle: "Estudiante de Grado en Ingeniería Informática · Universidad de Almería",
+      heroText: "Me apasiona la ingeniería del software. Combino programación, bases de datos y sistemas informáticos para desarrollar proyectos, explorar nuevas ideas y seguir aprendiendo.",
+      heroLocation: "Almería, España",
+      heroStatus: "Trabajando en nuevos proyectos",
+      badge1: "Inglés C1 · Cambridge",
+      badge2: "UniCalender · open source",
+      heroBtn1: "Conóceme",
+      heroBtn2: "Contactar",
+      heroScroll: "Desliza para explorar",
+      aboutEyebrow: "01 / Perfil",
+      aboutTitle: "Un poco sobre mí",
+      aboutLead: "La persona detrás de los proyectos.",
+      aboutAlt: "Fotografía personal de Sergio López Soler",
+      aboutCaption: "Sergio López Soler · Almería",
+      aboutP1: "Soy Sergio, estudiante de Ingeniería Informática en la Universidad de Almería. Me interesa la ingeniería del software y los sistemas informáticos, y he trabajado con Java, C, SQL y herramientas como Git durante mi trayectoria académica.",
+      aboutP2: "Disfruto aprendiendo, experimentando y buscando nuevas formas de hacer las cosas. Actualmente estoy centrado en consolidar los contenidos de segundo curso y en mantener UniCalender, un proyecto personal que publiqué para que cualquiera pueda descargarlo y adaptarlo.",
+      factLocation: "Ubicación",
+      factLocationVal: "Almería, España",
+      factOccupation: "Ocupación",
+      factOccupationVal: "Estudiante de Grado",
+      factEducation: "Formación",
+      factEducationVal: "Ingeniería Informática · UAL",
+      factFocus: "Interés principal",
+      factFocusVal: "Software y sistemas",
+      factStatus: "Estado",
+      factStatusVal: "Trabajando en nuevos proyectos",
+      marqueeLabel: "Habilidades y tecnologías principales",
+      sEnglish: "Inglés C1",
+      sOS: "Sistemas Operativos",
+      sEDA: "EDA",
+      sDB: "Bases de Datos",
+      trayEyebrow: "02 / Trayectoria",
+      trayTitle: "Mi trayectoria",
+      trayLead: "Experiencias, aprendizajes y nuevos retos.",
+      expMeta: "EXPERIENCIA 01 · Verano de 2025",
+      expRole: "Hotel · Camarero de buffet y personal de mantenimiento",
+      expPlace: "España",
+      expDesc: "Atención en el servicio de buffet y tareas de mantenimiento durante la temporada de verano.",
+      skillsEyebrow: "03 / Stack",
+      skillsTitle: "Lo que sé hacer",
+      skillsLead: "Conocimientos reales del contexto académico y de mis proyectos.",
+      skillCat1: "Conocimientos técnicos",
+      skillCat1Desc: "Lenguajes, modelado y bases de los sistemas.",
+      skillCat2: "Herramientas y software",
+      skillCat2Desc: "Entornos y herramientas que uso habitualmente.",
+      skillCat3: "Idiomas",
+      skillCat3Desc: "Certificación oficial de inglés.",
+      projEyebrow: "04 / Portfolio",
+      projTitle: "Cosas que he creado",
+      projLead: "Proyectos, ideas y experimentos en los que he trabajado.",
+      projectAlt: "Imagen destacada del proyecto UniCalender",
+      projMeta: "PROYECTO 01 · Open source · 2026",
+      projDesc: "Calendario local y personalizable para organizar asignaturas, horarios, horas de estudio, metas y rutina semanal. Nació como herramienta personal y se publicó sin datos personales para que cualquiera pueda descargarlo y configurarlo desde cero.",
+      projRoleLabel: "Mi participación",
+      projRole: "Autor y mantenedor",
+      projTechLabel: "Tecnologías",
+      projResultLabel: "Resultado",
+      projResult: "Proyecto público bajo licencia MIT",
+      projBtnCode: "Ver código",
+      projBtnZip: "Descargar ZIP",
+      eduEyebrow: "05 / Formación",
+      eduTitle: "Mi formación",
+      eduLead: "Estudios y certificaciones cronológicas.",
+      eduMeta1: "En curso · 2.º curso",
+      eduTitle1: "Grado en Ingeniería Informática",
+      eduDesc1: "Base consolidada de primer y segundo curso, con foco en programación e ingeniería del software.",
+      eduMeta2: "Certificación",
+      eduTitle2: "Inglés C1 · Cambridge",
+      achEyebrow: "06 / Reconocimientos",
+      achTitle: "Algunos logros",
+      ach1Title: "Inglés C1",
+      ach1Desc: "Certificate in Advanced English, Cambridge.",
+      ach2Title: "Club de ajedrez",
+      ach2Desc: "Fundador del Club Ingeniería Informática Almería en Chess.com.",
+      ach3Desc: "Proyecto personal publicado como open source bajo licencia MIT.",
+      comboEyebrow: "07 / Experiencias y aficiones",
+      comboTitle: "Momentos y pasiones",
+      comboLead: "Lo que también soy fuera del código.",
+      gallery1: "Abrir fotografía 1",
+      gallery2: "Abrir fotografía 2",
+      gallery3: "Abrir fotografía 3",
+      galleryAlt1: "Fotografía personal 1",
+      galleryAlt2: "Fotografía personal 2",
+      galleryAlt3: "Fotografía personal 3",
+      interestAlt: "Afición: ajedrez",
+      chessLabel: "Ajedrez",
+      interestTitle: "Club Ingeniería Informática Almería",
+      interestDesc: "Fundador del club en Chess.com, un lugar para compartir partidas y seguir aprendiendo.",
+      chessLink: "Visitar el club",
+      contactEyebrow: "08 / Contacto",
+      contactTitle: "¿Hablamos?",
+      contactLead: "Siempre estoy abierto a conocer nuevas personas, intercambiar ideas y explorar oportunidades interesantes.",
+      footerDesc: "Portfolio personal de Sergio López Soler · Ingeniería Informática, UAL.",
+      backTop: "Volver arriba",
+      lbLabel: "Galería de fotografías",
+      lbClose: "Cerrar galería",
+      lbPrev: "Fotografía anterior",
+      lbNext: "Fotografía siguiente"
+    },
+    en: {
+      title: "Sergio López Soler | Computer Engineering",
+      metaDesc: "Personal portfolio of Sergio López Soler: projects, education, experiences and interests in Computer Engineering at the University of Almería.",
+      ogTitle: "Sergio López Soler | Computer Engineering",
+      ogDesc: "Projects, education and experiences of a Computer Engineering student at UAL.",
+      langLabel: "Switch to Spanish",
+      langCode: "ES",
+      skip: "Skip to content",
+      menuOpen: "Open menu",
+      menuClose: "Close menu",
+      navInicio: "Home",
+      navSobre: "About",
+      navTrayectoria: "Experience",
+      navHabilidades: "Skills",
+      navProyectos: "Projects",
+      navExperiencias: "Experiences & interests",
+      navContacto: "Contact",
+      heroBadges: "Awards and projects",
+      heroEyebrow: "Hello, I'm",
+      heroSubtitle: "Computer Engineering undergraduate · University of Almería",
+      heroText: "I'm passionate about software engineering. I combine programming, databases and computer systems to build projects, explore new ideas and keep learning.",
+      heroLocation: "Almería, Spain",
+      heroStatus: "Working on new projects",
+      badge1: "C1 English · Cambridge",
+      badge2: "UniCalender · open source",
+      heroBtn1: "Meet me",
+      heroBtn2: "Get in touch",
+      heroScroll: "Scroll to explore",
+      aboutEyebrow: "01 / Profile",
+      aboutTitle: "A little about me",
+      aboutLead: "The person behind the projects.",
+      aboutAlt: "Personal photograph of Sergio López Soler",
+      aboutCaption: "Sergio López Soler · Almería",
+      aboutP1: "I'm Sergio, a Computer Engineering student at the University of Almería. I'm interested in software engineering and computer systems, and I've worked with Java, C, SQL and tools such as Git during my academic journey.",
+      aboutP2: "I enjoy learning, experimenting and finding new ways to do things. I'm currently focused on consolidating my second-year coursework and maintaining UniCalender, a personal project I published so anyone can download and adapt it.",
+      factLocation: "Location",
+      factLocationVal: "Almería, Spain",
+      factOccupation: "Occupation",
+      factOccupationVal: "Undergraduate student",
+      factEducation: "Education",
+      factEducationVal: "Computer Engineering · UAL",
+      factFocus: "Main interest",
+      factFocusVal: "Software and systems",
+      factStatus: "Status",
+      factStatusVal: "Working on new projects",
+      marqueeLabel: "Main skills and technologies",
+      sEnglish: "C1 English",
+      sOS: "Operating Systems",
+      sEDA: "EDA",
+      sDB: "Databases",
+      trayEyebrow: "02 / Experience",
+      trayTitle: "My journey",
+      trayLead: "Experiences, learnings and new challenges.",
+      expMeta: "WORK EXPERIENCE 01 · Summer 2025",
+      expRole: "Hotel · Buffet waiter and maintenance staff",
+      expPlace: "Spain",
+      expDesc: "Buffet service and maintenance tasks during the summer season.",
+      skillsEyebrow: "03 / Stack",
+      skillsTitle: "What I can do",
+      skillsLead: "Real knowledge from academic work and my own projects.",
+      skillCat1: "Technical knowledge",
+      skillCat1Desc: "Languages, modelling and systems fundamentals.",
+      skillCat2: "Tools and software",
+      skillCat2Desc: "Environments and tools I use regularly.",
+      skillCat3: "Languages",
+      skillCat3Desc: "Official English certification.",
+      projEyebrow: "04 / Portfolio",
+      projTitle: "Things I've built",
+      projLead: "Projects, ideas and experiments I've worked on.",
+      projectAlt: "Featured image for the UniCalender project",
+      projMeta: "PROJECT 01 · Open source · 2026",
+      projDesc: "A local, customisable calendar for organising subjects, schedules, study hours, goals and a weekly routine. It started as a personal tool and was published without personal data so anyone can download it and set it up from scratch.",
+      projRoleLabel: "My role",
+      projRole: "Author and maintainer",
+      projTechLabel: "Technologies",
+      projResultLabel: "Outcome",
+      projResult: "Public project under the MIT licence",
+      projBtnCode: "View code",
+      projBtnZip: "Download ZIP",
+      eduEyebrow: "05 / Education",
+      eduTitle: "My education",
+      eduLead: "Studies and certifications in chronological order.",
+      eduMeta1: "Ongoing · 2nd year",
+      eduTitle1: "Computer Engineering degree",
+      eduDesc1: "Solid foundations from the first and second year, focused on programming and software engineering.",
+      eduMeta2: "Certification",
+      eduTitle2: "C1 English · Cambridge",
+      achEyebrow: "06 / Recognition",
+      achTitle: "Some achievements",
+      ach1Title: "C1 English",
+      ach1Desc: "Certificate in Advanced English, Cambridge.",
+      ach2Title: "Chess club",
+      ach2Desc: "Founder of the Club Ingeniería Informática Almería on Chess.com.",
+      ach3Desc: "Personal project released as open source under the MIT licence.",
+      comboEyebrow: "07 / Experiences & interests",
+      comboTitle: "Moments and passions",
+      comboLead: "What I'm like outside of code.",
+      gallery1: "Open photo 1",
+      gallery2: "Open photo 2",
+      gallery3: "Open photo 3",
+      galleryAlt1: "Personal photo 1",
+      galleryAlt2: "Personal photo 2",
+      galleryAlt3: "Personal photo 3",
+      interestAlt: "Interest: chess",
+      chessLabel: "Chess",
+      interestTitle: "Club Ingeniería Informática Almería",
+      interestDesc: "Founder of the club on Chess.com, a place to share games and keep learning.",
+      chessLink: "Visit the club",
+      contactEyebrow: "08 / Contact",
+      contactTitle: "Let's talk?",
+      contactLead: "I'm always open to meeting new people, swapping ideas and exploring interesting opportunities.",
+      footerDesc: "Personal portfolio of Sergio López Soler · Computer Engineering, UAL.",
+      backTop: "Back to top",
+      lbLabel: "Photo gallery",
+      lbClose: "Close gallery",
+      lbPrev: "Previous photo",
+      lbNext: "Next photo"
+    }
+  };
+
+  function seleccionar(selector, raiz) {
+    return Array.prototype.slice.call((raiz || document).querySelectorAll(selector));
+  }
+
+  var guardado = null;
+  try {
+    guardado = window.localStorage.getItem("sls-idioma");
+  } catch (error) {
+    guardado = null;
+  }
+
+  var idioma = guardado === "en" ? "en" : "es";
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var punteroFino = !reduceMotion && !!window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var gsap = window.gsap || null;
+  var ScrollTrigger = window.ScrollTrigger || null;
+  var gsapActivo = !!(gsap && ScrollTrigger && !reduceMotion);
+
+  var header = document.getElementById("site-header");
+  var menu = document.getElementById("menu-principal");
+  var menuToggle = document.getElementById("menu-toggle");
+  var langToggle = document.getElementById("lang-toggle");
+  var langCode = document.getElementById("lang-code");
+  var progress = document.getElementById("scroll-progress");
+  var year = document.getElementById("year");
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightbox-img");
+  var lightboxCaption = document.getElementById("lightbox-caption");
+  var lightboxClose = document.getElementById("lightbox-close");
+
+  function setMenuLabel(abierto) {
+    if (!menuToggle) return;
+    var valor = textos[idioma][abierto ? "menuClose" : "menuOpen"];
+    if (typeof valor === "string") menuToggle.setAttribute("aria-label", valor);
+  }
+
+  function aplicarIdioma(nuevoIdioma) {
+    idioma = nuevoIdioma === "en" ? "en" : "es";
+    var dic = textos[idioma];
+
+    document.documentElement.lang = idioma;
+    document.title = dic.title;
+
+    seleccionar("[data-i18n]").forEach(function (elemento) {
+      var valor = dic[elemento.getAttribute("data-i18n")];
+      if (typeof valor === "string") elemento.textContent = valor;
+    });
+
+    seleccionar("[data-i18n-aria]").forEach(function (elemento) {
+      var valor = dic[elemento.getAttribute("data-i18n-aria")];
+      if (typeof valor === "string") elemento.setAttribute("aria-label", valor);
+    });
+
+    seleccionar("[data-i18n-alt]").forEach(function (elemento) {
+      var valor = dic[elemento.getAttribute("data-i18n-alt")];
+      if (typeof valor === "string") elemento.setAttribute("alt", valor);
+    });
+
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", dic.metaDesc);
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", dic.ogTitle);
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", dic.ogDesc);
+
+    if (langToggle) {
+      langToggle.setAttribute("aria-label", dic.langLabel);
+      langToggle.setAttribute("title", dic.langLabel);
+    }
+    if (langCode) langCode.textContent = dic.langCode;
+
+    setMenuLabel(!!menu && menu.classList.contains("abierto"));
+
+    if (lightbox && !lightbox.hidden) mostrarFoto(false);
+
+    try {
+      window.localStorage.setItem("sls-idioma", idioma);
+    } catch (error) {
+      /* Preferencia no persistida (modo privado o file://). */
+    }
+  }
+
+  aplicarIdioma(idioma);
 
   function actualizarScroll() {
     var y = window.scrollY || window.pageYOffset || 0;
-    if (header) header.classList.toggle('is-scrolled', y > 40);
+    if (header) header.classList.toggle("is-scrolled", y > 40);
 
     if (progress) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+      progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + "%";
     }
   }
 
   function cerrarMenu() {
     if (!menu || !menuToggle) return;
-    menu.classList.remove('abierto');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menú');
+    menu.classList.remove("abierto");
+    menuToggle.setAttribute("aria-expanded", "false");
+    setMenuLabel(false);
   }
 
   if (menuToggle && menu) {
-    menuToggle.addEventListener('click', function () {
-      var abierto = menu.classList.toggle('abierto');
-      menuToggle.setAttribute('aria-expanded', String(abierto));
-      menuToggle.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    menuToggle.addEventListener("click", function () {
+      var abierto = menu.classList.toggle("abierto");
+      menuToggle.setAttribute("aria-expanded", String(abierto));
+      setMenuLabel(abierto);
     });
 
-    menu.querySelectorAll('a').forEach(function (enlace) {
-      enlace.addEventListener('click', cerrarMenu);
+    seleccionar("a", menu).forEach(function (enlace) {
+      enlace.addEventListener("click", cerrarMenu);
     });
 
-    window.addEventListener('resize', function () {
+    window.addEventListener("resize", function () {
       if (window.innerWidth > 900) cerrarMenu();
     });
   }
 
-  window.addEventListener('scroll', actualizarScroll, { passive: true });
+  if (langToggle) {
+    langToggle.addEventListener("click", function () {
+      aplicarIdioma(idioma === "es" ? "en" : "es");
+      if (gsapActivo && ScrollTrigger) {
+        window.requestAnimationFrame(function () {
+          ScrollTrigger.refresh();
+        });
+      }
+    });
+  }
+
+  window.addEventListener("scroll", actualizarScroll, { passive: true });
   actualizarScroll();
 
   if (year) year.textContent = String(new Date().getFullYear());
 
-  var enlaces = Array.prototype.slice.call(
-    document.querySelectorAll('.nav-links a[href^="#"]')
-  );
-  var secciones = enlaces
-    .map(function (enlace) { return document.querySelector(enlace.getAttribute('href')); })
+  var enlacesNav = seleccionar('.nav-links a[href^="#"]');
+  var seccionesNav = enlacesNav
+    .map(function (enlace) { return document.querySelector(enlace.getAttribute("href")); })
     .filter(Boolean);
 
   function marcarActivo(id) {
-    enlaces.forEach(function (enlace) {
-      if (enlace.getAttribute('href') === '#' + id) enlace.setAttribute('aria-current', 'true');
-      else enlace.removeAttribute('aria-current');
+    enlacesNav.forEach(function (enlace) {
+      if (enlace.getAttribute("href") === "#" + id) enlace.setAttribute("aria-current", "true");
+      else enlace.removeAttribute("aria-current");
     });
   }
 
-  function mostrarRevelados() {
-    document.querySelectorAll('.reveal').forEach(function (elemento) {
-      elemento.classList.add('is-visible');
-    });
-  }
-
-  if ('IntersectionObserver' in window) {
+  if ("IntersectionObserver" in window) {
     var observadorNav = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (entrada) {
         if (entrada.isIntersecting) marcarActivo(entrada.target.id);
       });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    secciones.forEach(function (seccion) { observadorNav.observe(seccion); });
-
-    var observadorReveal = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (entrada) {
-        if (entrada.isIntersecting) {
-          entrada.target.classList.add('is-visible');
-          observadorReveal.unobserve(entrada.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(function (elemento) {
-      observadorReveal.observe(elemento);
-    });
-  } else {
-    mostrarRevelados();
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    seccionesNav.forEach(function (seccion) { observadorNav.observe(seccion); });
   }
 
-  var galeria = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
-  var lightbox = document.getElementById('lightbox');
-  var lightboxImg = document.getElementById('lightbox-img');
-  var lightboxCaption = document.getElementById('lightbox-caption');
-  var lightboxClose = document.getElementById('lightbox-close');
+  if (!gsapActivo) {
+    if ("IntersectionObserver" in window) {
+      var observadorReveal = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add("is-visible");
+            observadorReveal.unobserve(entrada.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      seleccionar(".reveal").forEach(function (elemento) {
+        observadorReveal.observe(elemento);
+      });
+    } else {
+      seleccionar(".reveal").forEach(function (elemento) {
+        elemento.classList.add("is-visible");
+      });
+    }
+  }
+
+  var galeria = seleccionar(".gallery-item");
   var indice = 0;
   var anteriorFoco = null;
+  var lightboxCerrando = false;
 
-  function mostrarFoto() {
+  function mostrarFoto(animar) {
     if (!lightboxImg || galeria.length === 0) return;
     var boton = galeria[indice];
-    var imagen = boton.querySelector('img');
-    lightboxImg.src = boton.dataset.src || imagen.src;
+    var imagen = boton.querySelector("img");
+    if (!imagen) return;
+
+    lightboxImg.src = boton.getAttribute("data-src") || imagen.src;
     lightboxImg.alt = imagen.alt;
     if (lightboxCaption) lightboxCaption.textContent = imagen.alt;
+
+    if (animar && gsapActivo) {
+      gsap.killTweensOf(lightboxImg);
+      gsap.fromTo(lightboxImg,
+        { opacity: 0.5, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }
+      );
+    }
   }
 
   function abrirLightbox(i) {
-    if (!lightbox) return;
+    if (!lightbox || lightboxCerrando) return;
     indice = i;
     anteriorFoco = document.activeElement;
-    mostrarFoto();
+    mostrarFoto(false);
     lightbox.hidden = false;
-    document.body.classList.add('lightbox-abierto');
+    document.body.classList.add("lightbox-abierto");
+
+    if (gsapActivo) {
+      gsap.killTweensOf(lightbox);
+      gsap.fromTo(lightbox,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.35, ease: "power2.out" }
+      );
+      mostrarFoto(true);
+    }
+
     if (lightboxClose) lightboxClose.focus();
   }
 
   function cerrarLightbox() {
-    if (!lightbox) return;
-    lightbox.hidden = true;
-    document.body.classList.remove('lightbox-abierto');
-    if (anteriorFoco && typeof anteriorFoco.focus === 'function') anteriorFoco.focus();
+    if (!lightbox || lightbox.hidden || lightboxCerrando) return;
+
+    function finalizar() {
+      lightbox.hidden = true;
+      lightboxCerrando = false;
+      document.body.classList.remove("lightbox-abierto");
+      if (anteriorFoco && typeof anteriorFoco.focus === "function") anteriorFoco.focus();
+    }
+
+    if (gsapActivo) {
+      lightboxCerrando = true;
+      gsap.killTweensOf(lightbox);
+      gsap.to(lightbox, { opacity: 0, duration: 0.26, ease: "power2.in", onComplete: finalizar });
+    } else {
+      finalizar();
+    }
   }
 
   galeria.forEach(function (boton, i) {
-    boton.addEventListener('click', function () { abrirLightbox(i); });
+    boton.addEventListener("click", function () { abrirLightbox(i); });
   });
 
-  if (lightboxClose) lightboxClose.addEventListener('click', cerrarLightbox);
+  if (lightboxClose) lightboxClose.addEventListener("click", cerrarLightbox);
 
-  var prev = document.getElementById('lightbox-prev');
-  var next = document.getElementById('lightbox-next');
+  var prev = document.getElementById("lightbox-prev");
+  var next = document.getElementById("lightbox-next");
   if (prev) {
-    prev.addEventListener('click', function () {
+    prev.addEventListener("click", function () {
       indice = (indice - 1 + galeria.length) % galeria.length;
-      mostrarFoto();
+      mostrarFoto(true);
     });
   }
   if (next) {
-    next.addEventListener('click', function () {
+    next.addEventListener("click", function () {
       indice = (indice + 1) % galeria.length;
-      mostrarFoto();
+      mostrarFoto(true);
     });
   }
 
   if (lightbox) {
-    lightbox.addEventListener('click', function (evento) {
+    lightbox.addEventListener("click", function (evento) {
       if (evento.target === lightbox) cerrarLightbox();
     });
   }
 
-  document.addEventListener('keydown', function (evento) {
-    if (evento.key === 'Escape') {
+  document.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape") {
       cerrarMenu();
-      if (lightbox && !lightbox.hidden) cerrarLightbox();
+      if (lightbox && !lightbox.hidden) {
+        evento.preventDefault();
+        cerrarLightbox();
+      }
+      return;
     }
-    if (lightbox && lightbox.hidden) return;
-    if (evento.key === 'ArrowRight' && next) next.click();
-    if (evento.key === 'ArrowLeft' && prev) prev.click();
+    if (!lightbox || lightbox.hidden || lightboxCerrando) return;
+    if (evento.key === "ArrowRight" && next) next.click();
+    if (evento.key === "ArrowLeft" && prev) prev.click();
   });
+
+  var cursorDot = document.getElementById("cursor-dot");
+  var cursorRing = document.getElementById("cursor-ring");
+  var parallaxEls = seleccionar("[data-parallax]");
+  var efectosPuntero = punteroFino && (cursorDot || cursorRing || parallaxEls.length > 0);
+  var px = window.innerWidth / 2;
+  var py = window.innerHeight / 2;
+  var rx = px;
+  var ry = py;
+  var sx = 0;
+  var sy = 0;
+  var frame = null;
+
+  function animarPuntero() {
+    rx += (px - rx) * 0.18;
+    ry += (py - ry) * 0.18;
+    sx += ((px / window.innerWidth - 0.5) * 2 - sx) * 0.08;
+    sy += ((py / window.innerHeight - 0.5) * 2 - sy) * 0.08;
+
+    if (cursorDot) cursorDot.style.transform = "translate3d(" + px + "px," + py + "px,0) translate(-50%,-50%)";
+    if (cursorRing) cursorRing.style.transform = "translate3d(" + rx + "px," + ry + "px,0) translate(-50%,-50%)";
+
+    parallaxEls.forEach(function (elemento) {
+      var fuerza = parseFloat(elemento.getAttribute("data-parallax")) || 0;
+      elemento.style.setProperty("--mx", (-sx * fuerza).toFixed(2) + "px");
+      elemento.style.setProperty("--my", (-sy * fuerza).toFixed(2) + "px");
+    });
+
+    frame = window.requestAnimationFrame(animarPuntero);
+  }
+
+  function pausarPuntero() {
+    document.body.classList.remove("cursor-activo");
+    if (frame) {
+      window.cancelAnimationFrame(frame);
+      frame = null;
+    }
+  }
+
+  if (efectosPuntero) {
+    document.addEventListener("mousemove", function (evento) {
+      px = evento.clientX;
+      py = evento.clientY;
+      document.body.classList.add("cursor-activo");
+
+      var objetivo = evento.target;
+      if (objetivo && objetivo.closest) {
+        document.body.classList.toggle("cursor-interactivo", !!objetivo.closest("a, button, .card, .contact-card"));
+        document.body.classList.toggle("cursor-claro", !!objetivo.closest(".hero, .section-dark, .lightbox"));
+      }
+
+      if (!frame) frame = window.requestAnimationFrame(animarPuntero);
+    }, { passive: true });
+
+    document.documentElement.addEventListener("mouseleave", pausarPuntero);
+    document.documentElement.addEventListener("mouseenter", function () {
+      if (!frame) frame = window.requestAnimationFrame(animarPuntero);
+    });
+    window.addEventListener("blur", pausarPuntero);
+  }
+
+  function iniciarAnimaciones() {
+    if (!gsapActivo) return;
+
+    document.documentElement.classList.add("gsap-activo");
+    gsap.registerPlugin(ScrollTrigger);
+
+    var heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    heroTl
+      .from(".hero-eyebrow", { y: 18, opacity: 0, duration: 0.7 })
+      .from(".linea-titulo > span", { yPercent: 115, opacity: 0, duration: 1.05, stagger: 0.12 }, "-=0.42")
+      .from(".hero-subtitle", { y: 22, opacity: 0, duration: 0.8 }, "-=0.68")
+      .from(".hero-text", { y: 22, opacity: 0, duration: 0.8 }, "-=0.62")
+      .from(".hero-meta", { y: 18, opacity: 0, duration: 0.7 }, "-=0.58")
+      .from(".hero-badge", { y: 14, opacity: 0, duration: 0.6, stagger: 0.08 }, "-=0.46")
+      .from(".hero-actions .btn", { y: 18, opacity: 0, duration: 0.7, stagger: 0.1 }, "-=0.44")
+      .from(".scroll-indicator", { opacity: 0, duration: 0.7 }, "-=0.3");
+
+    gsap.from(".hero-bg-image", { scale: 1.2, opacity: 0.25, duration: 2.4, ease: "power2.out" });
+    gsap.from(".hero-orb", { scale: 0.5, opacity: 0, duration: 1.8, stagger: 0.18, ease: "power2.out" });
+
+    seleccionar(".reveal").forEach(function (seccion) {
+      gsap.from(seccion, {
+        y: 38,
+        opacity: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: { trigger: seccion, start: "top 88%", once: true }
+      });
+    });
+
+    seleccionar(".section-head").forEach(function (head) {
+      gsap.from(Array.prototype.slice.call(head.children), {
+        y: 18,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.09,
+        ease: "power3.out",
+        scrollTrigger: { trigger: head, start: "top 88%", once: true }
+      });
+    });
+
+    seleccionar(".grid-3, .contact-links").forEach(function (grid) {
+      gsap.from(Array.prototype.slice.call(grid.children), {
+        y: 26,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: grid, start: "top 88%", once: true }
+      });
+    });
+
+    seleccionar(".timeline").forEach(function (linea) {
+      gsap.from(Array.prototype.slice.call(linea.children), {
+        x: -22,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.14,
+        ease: "power3.out",
+        scrollTrigger: { trigger: linea, start: "top 86%", once: true }
+      });
+    });
+
+    seleccionar(".about-media, .project-media, .interest-media").forEach(function (media) {
+      gsap.fromTo(media,
+        { clipPath: "inset(0 0 100% 0)" },
+        {
+          clipPath: "inset(0 0 0% 0)",
+          duration: 1.25,
+          ease: "power3.inOut",
+          scrollTrigger: { trigger: media, start: "top 88%", once: true }
+        }
+      );
+    });
+
+    seleccionar(".project-body, .interest-copy").forEach(function (bloque) {
+      gsap.from(Array.prototype.slice.call(bloque.children), {
+        y: 18,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: { trigger: bloque, start: "top 86%", once: true }
+      });
+    });
+
+    var galeriaEl = document.getElementById("galeria");
+    if (galeriaEl) {
+      gsap.from(Array.prototype.slice.call(galeriaEl.children), {
+        scale: 0.94,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: galeriaEl, start: "top 88%", once: true }
+      });
+    }
+
+    var scrollHero = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
+    gsap.to(".hero-bg-image", { yPercent: 12, ease: "none", scrollTrigger: scrollHero });
+    gsap.to(".orb-1", { y: -90, x: 24, ease: "none", scrollTrigger: scrollHero });
+    gsap.to(".orb-2", { y: 70, x: -18, ease: "none", scrollTrigger: scrollHero });
+
+    if (punteroFino) {
+      seleccionar(".magnet").forEach(function (boton) {
+        boton.addEventListener("mousemove", function (evento) {
+          var rect = boton.getBoundingClientRect();
+          var dx = evento.clientX - (rect.left + rect.width / 2);
+          var dy = evento.clientY - (rect.top + rect.height / 2);
+          gsap.to(boton, { x: dx * 0.22, y: dy * 0.3, duration: 0.4, ease: "power3.out" });
+        });
+        boton.addEventListener("mouseleave", function () {
+          gsap.to(boton, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)" });
+        });
+      });
+
+      seleccionar(".card, .contact-card").forEach(function (tarjeta) {
+        tarjeta.addEventListener("mousemove", function (evento) {
+          var rect = tarjeta.getBoundingClientRect();
+          var nx = (evento.clientX - rect.left) / rect.width - 0.5;
+          var ny = (evento.clientY - rect.top) / rect.height - 0.5;
+          gsap.to(tarjeta, {
+            rotationY: nx * 8,
+            rotationX: ny * -8,
+            transformPerspective: 900,
+            duration: 0.45,
+            ease: "power2.out"
+          });
+        });
+        tarjeta.addEventListener("mouseleave", function () {
+          gsap.to(tarjeta, { rotationX: 0, rotationY: 0, duration: 0.8, ease: "power3.out" });
+        });
+      });
+    }
+
+    window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+    ScrollTrigger.refresh();
+  }
+
+  iniciarAnimaciones();
 })();

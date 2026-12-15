@@ -2,30 +2,48 @@
 
 Portfolio personal de Sergio López Soler publicado con GitHub Pages.
 
-Sitio estático sin dependencias: HTML semántico, CSS y JavaScript vanilla. Incluye identidad editorial, portada a pantalla completa con imagen protagonista, banda animada de habilidades, línea temporal, portfolio, galería con lightbox y navegación responsive.
+Sitio estático con HTML semántico, CSS y JavaScript vanilla, animado con GSAP 3.15.1 y ScrollTrigger servidos localmente desde `vendor/`. Incluye portada cinematográfica, banda de habilidades, línea temporal, proyectos, galería con lightbox, traducción ES/EN, cursor decorativo y parallax inverso del puntero.
 
 ## Estructura
 
 ```text
-index.html              # Contenido y secciones
-styles.css              # Diseño, animaciones y responsive
-script.js               # Menú, scroll, active nav, reveal y lightbox
+index.html                  # Contenido, claves data-i18n y bandera de idioma
+styles.css                  # Diseño, animaciones, cursor, parallax y responsive
+script.js                   # Traducción, menú, scroll, GSAP, cursor, parallax y lightbox
+vendor/gsap.min.js          # GSAP 3.15.1 (local)
+vendor/ScrollTrigger.min.js # ScrollTrigger 3.15.1 (local)
 favicon.svg
-assets/185701950.jpg    # Imagen personal usada en portada, perfil, proyecto y galería
+assets/185701950.jpg        # Imagen usada en portada, perfil, proyecto y galería
 robots.txt
 sitemap.xml
 ```
 
+## Idiomas
+
+- La web se abre en español de forma predeterminada.
+- La bandera del Reino Unido del encabezado cambia el contenido a inglés; en inglés el botón marca `ES` para volver.
+- Se intercambian textos, `aria-label`, `alt`, título, descripción y metadatos Open Graph. No se duplica contenido en el HTML.
+- La preferencia se guarda en `localStorage` (`sls-idioma`).
+
+## Interacciones
+
+- Puntero nativo del sistema más un punto de color y un aro transparente decorativos que lo siguen con suavidad.
+- Las imágenes de fondo y las destacadas se desplazan en dirección contraria al puntero (`data-parallax`).
+- Animaciones con GSAP/ScrollTrigger: portada, revelados al hacer scroll, tarjetas, líneas temporales, galería y clips de imagen.
+- Botones magnéticos y tarjetas con inclinación sutil al pasar el ratón.
+- Galería con lightbox y fundido; navegación con teclado (`Esc` y flechas).
+- Si GSAP no carga, se mantiene una versión funcional con `IntersectionObserver`.
+
 ## Secciones
 
-- Inicio: portada con imagen de fondo, degradado de legibilidad y acciones.
+- Inicio: portada con imagen de fondo, degradado y acciones.
 - Sobre mí: biografía y datos destacados.
-- Habilidades: banda animada + competencias por categorías.
-- Trayectoria y formación: líneas temporales.
-- Proyectos: UniCalender como proyecto destacado.
-- Logros: certificación, club de ajedrez y proyecto open source.
-- Experiencias: galería fotográfica con lightbox.
-- Aficiones: ajedrez.
+- Trayectoria: experiencia de verano de 2025.
+- Habilidades: banda animada y competencias por categorías.
+- Proyectos: UniCalender como proyecto destacado y open source.
+- Formación: grado e inglés C1 de Cambridge.
+- Logros: certificación, club de ajedrez y UniCalender.
+- Experiencias y aficiones: galería con lightbox y club de ajedrez en una sola sección.
 - Contacto: correo, LinkedIn, GitHub e Instagram.
 
 ## Notas
@@ -33,4 +51,4 @@ sitemap.xml
 - Las secciones sin contenido real (publicaciones y testimonios) no se muestran.
 - El formulario de contacto no se ha añadido: no hay un servicio de envío configurado. El enlace de email funciona con `mailto:`.
 - La imagen `assets/185701950.jpg` es la facilitada para todas las imágenes. Su resolución es 200×200 px; conviene sustituirla por una versión de alta resolución para la portada y la galería.
-- Se respeta `prefers-reduced-motion`: las animaciones se desactivan si el sistema lo pide.
+- Se respeta `prefers-reduced-motion`: las animaciones y el cursor decorativo se desactivan si el sistema lo pide.
