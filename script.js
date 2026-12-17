@@ -265,6 +265,8 @@
   var menuToggle = document.getElementById("menu-toggle");
   var langToggle = document.getElementById("lang-toggle");
   var langCode = document.getElementById("lang-code");
+  var flagUk = document.getElementById("flag-uk");
+  var flagEs = document.getElementById("flag-es");
   var progress = document.getElementById("scroll-progress");
   var year = document.getElementById("year");
   var lightbox = document.getElementById("lightbox");
@@ -312,6 +314,8 @@
       langToggle.setAttribute("title", dic.langLabel);
     }
     if (langCode) langCode.textContent = dic.langCode;
+    if (flagUk) flagUk.hidden = idioma === "en";
+    if (flagEs) flagEs.hidden = idioma !== "en";
 
     setMenuLabel(!!menu && menu.classList.contains("abierto"));
 
@@ -396,25 +400,7 @@
     seccionesNav.forEach(function (seccion) { observadorNav.observe(seccion); });
   }
 
-  if (!gsapActivo) {
-    if ("IntersectionObserver" in window) {
-      var observadorReveal = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (entrada) {
-          if (entrada.isIntersecting) {
-            entrada.target.classList.add("is-visible");
-            observadorReveal.unobserve(entrada.target);
-          }
-        });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-      seleccionar(".reveal").forEach(function (elemento) {
-        observadorReveal.observe(elemento);
-      });
-    } else {
-      seleccionar(".reveal").forEach(function (elemento) {
-        elemento.classList.add("is-visible");
-      });
-    }
-  }
+  /* El contenido es visible por defecto; las animaciones son un extra. */
 
   var galeria = seleccionar(".gallery-item");
   var indice = 0;
@@ -609,49 +595,53 @@
 
     gsap.from(".hero-bg-image", { scale: 1.2, opacity: 0.25, duration: 2.4, ease: "power2.out" });
 
-    seleccionar(".reveal").forEach(function (seccion) {
-      gsap.from(seccion, {
-        y: 54,
-        opacity: 0,
-        scale: 0.985,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: { trigger: seccion, start: "top 88%", once: true }
-      });
-    });
-
     seleccionar(".section-head").forEach(function (head) {
-      gsap.from(Array.prototype.slice.call(head.children), {
-        y: 26,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.09,
-        ease: "power3.out",
-        scrollTrigger: { trigger: head, start: "top 88%", once: true }
-      });
+      var hijos = Array.prototype.slice.call(head.children);
+      gsap.fromTo(hijos,
+        { y: 26, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.7,
+          stagger: 0.09,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: head, start: "top 92%", once: true }
+        }
+      );
     });
 
     seleccionar(".grid-3, .contact-links").forEach(function (grid) {
-      gsap.from(Array.prototype.slice.call(grid.children), {
-        y: 34,
-        opacity: 0,
-        scale: 0.96,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: { trigger: grid, start: "top 88%", once: true }
-      });
+      var hijos = Array.prototype.slice.call(grid.children);
+      gsap.fromTo(hijos,
+        { y: 34, autoAlpha: 0, scale: 0.97 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: grid, start: "top 92%", once: true }
+        }
+      );
     });
 
     seleccionar(".timeline").forEach(function (linea) {
-      gsap.from(Array.prototype.slice.call(linea.children), {
-        x: -34,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.14,
-        ease: "power3.out",
-        scrollTrigger: { trigger: linea, start: "top 86%", once: true }
-      });
+      var hijos = Array.prototype.slice.call(linea.children);
+      gsap.fromTo(hijos,
+        { x: -34, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.8,
+          stagger: 0.14,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: linea, start: "top 90%", once: true }
+        }
+      );
     });
 
     seleccionar(".about-media, .project-media, .interest-media").forEach(function (media) {
@@ -661,33 +651,43 @@
           clipPath: "inset(0 0 0% 0)",
           duration: 1.25,
           ease: "power3.inOut",
-          scrollTrigger: { trigger: media, start: "top 88%", once: true }
+          clearProps: "clipPath",
+          scrollTrigger: { trigger: media, start: "top 92%", once: true }
         }
       );
     });
 
     seleccionar(".project-body, .interest-copy").forEach(function (bloque) {
-      gsap.from(Array.prototype.slice.call(bloque.children), {
-        y: 24,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: { trigger: bloque, start: "top 86%", once: true }
-      });
+      var hijos = Array.prototype.slice.call(bloque.children);
+      gsap.fromTo(hijos,
+        { y: 24, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: bloque, start: "top 90%", once: true }
+        }
+      );
     });
 
     var galeriaEl = document.getElementById("galeria");
     if (galeriaEl) {
-      gsap.from(Array.prototype.slice.call(galeriaEl.children), {
-        y: 24,
-        scale: 0.88,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: { trigger: galeriaEl, start: "top 88%", once: true }
-      });
+      gsap.fromTo(Array.prototype.slice.call(galeriaEl.children),
+        { y: 24, scale: 0.92, autoAlpha: 0 },
+        {
+          y: 0,
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: galeriaEl, start: "top 92%", once: true }
+        }
+      );
     }
 
     var scrollHero = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
@@ -725,8 +725,25 @@
       });
     }
 
-    window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+    function asegurarVisibilidad() {
+      seleccionar(".hero-eyebrow, .linea-titulo > span, .hero-subtitle, .hero-text, .hero-meta, .hero-actions .btn, .scroll-indicator, .section-head > *, .grid-3 > *, .contact-links > *, .timeline > *, .about-media, .project-media, .interest-media, .project-body > *, .interest-copy > *, .gallery > *").forEach(function (el) {
+        var estilo = window.getComputedStyle(el);
+        if (parseFloat(estilo.opacity) < 0.05) {
+          gsap.set(el, { clearProps: "all" });
+          el.style.opacity = "1";
+          el.style.visibility = "visible";
+          el.style.transform = "none";
+        }
+      });
+    }
+
+    window.addEventListener("load", function () {
+      ScrollTrigger.refresh();
+      window.setTimeout(asegurarVisibilidad, 800);
+      window.setTimeout(asegurarVisibilidad, 2500);
+    });
     ScrollTrigger.refresh();
+    window.setTimeout(asegurarVisibilidad, 3000);
   }
 
   iniciarAnimaciones();

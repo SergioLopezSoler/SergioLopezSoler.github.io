@@ -304,11 +304,16 @@ body.cursor-claro .cursor-dot {
   border-color: var(--line);
 }
 
+.flag-icon,
 .flag-uk {
   width: 22px;
   height: 15px;
   border-radius: 2px;
   box-shadow: 0 0 0 1px rgba(237, 228, 212, 0.18);
+}
+
+.flag-icon[hidden] {
+  display: none !important;
 }
 
 .menu-toggle {
@@ -1268,15 +1273,9 @@ body.cursor-claro .cursor-dot {
   grid-column: 3;
 }
 
-/* Reveal: fallback CSS; GSAP toma el control cuando está disponible */
+/* Reveal: visible por defecto; JS/GSAP añade movimiento sin ocultar contenido */
 
 .js .reveal {
-  opacity: 0;
-  transform: translateY(36px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
