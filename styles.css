@@ -460,17 +460,6 @@ body.cursor-claro .cursor-dot {
     linear-gradient(0deg, rgba(11, 10, 8, 0.92), transparent 55%);
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(110deg, transparent 34%, rgba(227, 201, 137, 0.09) 50%, transparent 66%);
-  transform: translateX(-70%);
-  animation: sheen 9s ease-in-out infinite;
-}
-
 .hero-orb {
   position: absolute;
   z-index: -1;
@@ -1304,11 +1293,6 @@ body.cursor-claro .cursor-dot {
 @keyframes derivaFondo {
   from { background-position: 50% 50%; }
   to { background-position: 56% 44%; }
-}
-
-@keyframes sheen {
-  0%, 12% { transform: translateX(-70%); }
-  62%, 100% { transform: translateX(70%); }
 }
 
 @keyframes flotar1 {

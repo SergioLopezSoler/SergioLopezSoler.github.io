@@ -43,7 +43,7 @@ sitemap.xml
 - Proyectos: UniCalender como proyecto destacado y open source.
 - Formación: grado e inglés C1 de Cambridge.
 - Logros: certificación, club de ajedrez y UniCalender.
-- Experiencias y aficiones: galería con lightbox y club de ajedrez en una sola sección.
+- Experiencias y aficiones: galería con lightbox, club de ajedrez y canal de YouTube «Podcast Informática» con amigos en una sola sección.
 - Contacto: correo, LinkedIn, GitHub e Instagram.
 
 ## Notas
