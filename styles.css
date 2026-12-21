@@ -305,7 +305,8 @@ body.cursor-claro .cursor-dot {
 }
 
 .flag-icon,
-.flag-uk {
+.flag-uk,
+.flag-es {
   width: 22px;
   height: 15px;
   border-radius: 2px;
@@ -689,12 +690,22 @@ body.cursor-claro .cursor-dot {
 
 /* Sobre mí */
 
+/* Las fotos flotan solas; solo el fondo del hero sigue al cursor. */
 .about-media img,
 .project-media img,
 .interest-media img,
 .gallery-item img {
-  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(1.14) rotate(var(--mr, 0deg));
   will-change: transform;
+  animation: flotarFoto 6.5s ease-in-out infinite alternate;
+}
+.about-media img { animation-delay: -0.8s; }
+.project-media img { animation-delay: -2.4s; }
+.interest-media-youtube img { animation-delay: -4s; }
+.gallery-item:nth-child(2) img { animation-delay: -1.6s; }
+.gallery-item:nth-child(3) img { animation-delay: -3.2s; }
+@keyframes flotarFoto {
+  from { transform: translateY(-7px) scale(1.06) rotate(-0.6deg); }
+  to { transform: translateY(7px) scale(1.06) rotate(0.6deg); }
 }
 
 .about-media img {
@@ -927,6 +938,9 @@ body.cursor-claro .cursor-dot {
 /* Proyecto destacado */
 
 .project-feature {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(28px, 5vw, 64px);
@@ -934,6 +948,38 @@ body.cursor-claro .cursor-dot {
   border: 1px solid var(--line);
   border-radius: 24px;
   background: linear-gradient(145deg, var(--panel-2), var(--ink));
+}
+.project-feature > *:not(.project-bg) {
+  position: relative;
+  z-index: 1;
+}
+/* Foto real muy translúcida + rejillas de horario, como en Logros. */
+.project-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0, transparent 31px, rgba(227, 201, 137, 0.13) 31px, rgba(227, 201, 137, 0.13) 32px),
+    linear-gradient(90deg, transparent 0, transparent 24.5%, rgba(227, 201, 137, 0.13) 24.5%, rgba(227, 201, 137, 0.13) 25%);
+}
+.project-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/unicalendarfotoejemplo.jpeg") center / cover no-repeat;
+  opacity: 0.12;
+  filter: saturate(0.8);
+}
+.project-bg::after {
+  content: "";
+  position: absolute;
+  inset: 12% 8% auto auto;
+  width: 32%;
+  height: 38%;
+  border: 1px solid rgba(227, 201, 137, 0.18);
+  border-radius: 8px;
+  background: rgba(227, 201, 137, 0.05);
 }
 
 .project-media {
@@ -1343,7 +1389,7 @@ body.cursor-claro .cursor-dot {
   opacity: 0.28;
   filter: saturate(0.75);
 }
-/* Ajedrez: tablero dorado translúcido + rey decorativo girado detrás */
+/* Ajedrez: tablero dorado translúcido detrás del texto */
 .achievement-card-chess .achievement-bg {
   background:
     linear-gradient(135deg, rgba(14, 13, 11, 0.55), rgba(14, 13, 11, 0.2)),
@@ -1355,18 +1401,6 @@ body.cursor-claro .cursor-dot {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(20,19,15,0.1), rgba(20,19,15,0.45));
-}
-.achievement-king {
-  position: absolute;
-  right: -6%;
-  top: -10%;
-  width: min(220px, 62%);
-  height: auto;
-  opacity: 0.22;
-  mix-blend-mode: lighten;
-  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.45)) saturate(0.85) brightness(0.9);
-  transform: rotate(14deg);
-  transform-origin: 50% 60%;
 }
 /* UniCalender: plantilla de horario translúcida */
 .achievement-card-uni .achievement-bg {
@@ -1388,7 +1422,7 @@ body.cursor-claro .cursor-dot {
   box-shadow: 68px 22px 0 -18px rgba(227,201,137,0.08), 10px 58px 0 -14px rgba(227,201,137,0.06);
 }
 
-/* Ajedrez: tablero + rey naranja flotando */
+/* Ajedrez: tablero de ajedrez como fondo */
 .interest-media-chess {
   position: relative;
   aspect-ratio: 5 / 4;
@@ -1408,25 +1442,6 @@ body.cursor-claro .cursor-dot {
   inset: 0;
   background: radial-gradient(ellipse 70% 55% at 50% 60%, rgba(255,166,74,0.12), transparent 70%);
 }
-.chess-king-float {
-  position: absolute;
-  left: 50%;
-  bottom: 3%;
-  width: min(78%, 340px);
-  max-height: 92%;
-  height: auto;
-  object-fit: contain;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 18px 28px rgba(0,0,0,0.6)) drop-shadow(0 0 18px rgba(255,140,40,0.18));
-  mix-blend-mode: lighten;
-  animation: flotarRey 4.8s ease-in-out infinite;
-  z-index: 2;
-}
-@keyframes flotarRey {
-  0%, 100% { transform: translateX(-50%) translateY(0) rotate(-1.5deg); }
-  50% { transform: translateX(-50%) translateY(-12px) rotate(1.5deg); }
-}
-
 /* YouTube: acento rojo + logo translúcido */
 .interest-card-youtube {
   position: relative;

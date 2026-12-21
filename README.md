@@ -21,14 +21,14 @@ sitemap.xml
 ## Idiomas
 
 - La web se abre en español de forma predeterminada.
-- La bandera del Reino Unido del encabezado cambia el contenido a inglés; en inglés el botón marca `ES` para volver.
+- La bandera del Reino Unido del encabezado cambia el contenido a inglés; al estar en inglés se muestra la bandera de España (`ES`) para volver.
 - Se intercambian textos, `aria-label`, `alt`, título, descripción y metadatos Open Graph. No se duplica contenido en el HTML.
 - La preferencia se guarda en `localStorage` (`sls-idioma`).
 
 ## Interacciones
 
 - Puntero nativo del sistema más un punto de color y un aro transparente decorativos que lo siguen con suavidad.
-- Las imágenes de fondo y las destacadas se desplazan en dirección contraria al puntero (`data-parallax`).
+- Solo el fondo de la portada sigue al puntero (`data-parallax`); las fotos destacadas flotan con animación propia.
 - Animaciones con GSAP/ScrollTrigger: portada, revelados al hacer scroll, tarjetas, líneas temporales, galería y clips de imagen, más movimiento ambiental continuo de fondos, orbes y distinción de la banda.
 - Botones magnéticos y tarjetas con inclinación sutil al pasar el ratón.
 - Galería con lightbox y fundido; navegación con teclado (`Esc` y flechas).
