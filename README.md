@@ -13,7 +13,8 @@ script.js                   # Traducción, menú, scroll, GSAP, cursor, parallax
 vendor/gsap.min.js          # GSAP 3.15.1 (local)
 vendor/ScrollTrigger.min.js # ScrollTrigger 3.15.1 (local)
 favicon.svg
-assets/185701950.jpg        # Imagen usada en portada, perfil, proyecto y galería
+assets/185701950.jpg        # Imagen usada en portada, perfil y galería
+assets/portada3.jpeg        # Portada del canal de YouTube (Portfolio y aficiones)
 robots.txt
 sitemap.xml
 ```
@@ -31,7 +32,7 @@ sitemap.xml
 - Solo el fondo de la portada sigue al puntero (`data-parallax`); las fotos destacadas flotan con animación propia.
 - Animaciones con GSAP/ScrollTrigger: portada, revelados al hacer scroll, tarjetas, líneas temporales, galería y clips de imagen, más movimiento ambiental continuo de fondos, orbes y distinción de la banda.
 - Botones magnéticos y tarjetas con inclinación sutil al pasar el ratón.
-- Galería con lightbox y fundido; navegación con teclado (`Esc` y flechas).
+- Galería con lightbox y fundido; las historias (viajes en familia, media maratón y lectura) aparecen al pinchar, en el pie de la foto; navegación con teclado (`Esc` y flechas).
 - Si GSAP no carga, se mantiene una versión funcional con `IntersectionObserver`.
 
 ## Secciones
@@ -39,10 +40,10 @@ sitemap.xml
 - Inicio: portada con imagen de fondo, degradado y acciones.
 - Sobre mí: biografía y datos destacados.
 - Trayectoria: experiencia de verano de 2025.
-- Habilidades: banda animada y competencias por categorías.
-- Proyectos: UniCalender como proyecto destacado y open source.
+- Habilidades: banda animada con ventanita explicativa al pasar el cursor y competencias por categorías.
+- Proyectos: UniCalendar (primer proyecto, open source) y el canal «Podcast Informática».
 - Formación: grado e inglés C1 de Cambridge.
-- Logros: certificación, club de ajedrez y UniCalender.
+- Logros: certificación, club de ajedrez y UniCalendar.
 - Experiencias y aficiones: galería con lightbox, club de ajedrez y canal de YouTube «Podcast Informática» con amigos en una sola sección.
 - Contacto: correo, LinkedIn, GitHub e Instagram.
 

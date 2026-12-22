@@ -105,7 +105,7 @@
 
           <div class="hero-badges" aria-label="Reconocimientos y proyectos" data-i18n-aria="heroBadges">
             <span class="hero-badge" data-i18n="badge1">Inglés C1 · Cambridge</span>
-            <span class="hero-badge" data-i18n="badge2">UniCalender · open source</span>
+            <span class="hero-badge" data-i18n="badge2">UniCalendar · open source</span>
           </div>
 
           <div class="hero-actions">
@@ -139,7 +139,7 @@
 
         <div class="about-copy">
           <p data-i18n="aboutP1">Soy Sergio, estudiante de Ingeniería Informática en la Universidad de Almería. Me interesa la ingeniería del software y los sistemas informáticos, y he trabajado con Java, C, SQL y herramientas como Git durante mi trayectoria académica.</p>
-          <p data-i18n="aboutP2">Disfruto aprendiendo, experimentando y buscando nuevas formas de hacer las cosas. Actualmente estoy centrado en consolidar los contenidos de segundo curso y en mantener UniCalender, un proyecto personal que publiqué para que cualquiera pueda descargarlo y adaptarlo.</p>
+          <p data-i18n="aboutP2">Disfruto aprendiendo, experimentando y buscando nuevas formas de hacer las cosas. Actualmente estoy centrado en consolidar los contenidos de segundo curso y en mantener UniCalendar, mi primer proyecto personal, publicado para que cualquiera pueda descargarlo y adaptarlo.</p>
 
           <dl class="about-facts">
             <div><dt data-i18n="factLocation">Ubicación</dt><dd data-i18n="factLocationVal">Almería, España</dd></div>
@@ -183,7 +183,7 @@
             <p class="timeline-meta" data-i18n="expMeta">EXPERIENCIA 01 · Verano de 2025</p>
             <h3 data-i18n="expRole">Hotel · Camarero de buffet y personal de mantenimiento</h3>
             <p class="timeline-place" data-i18n="expPlace">España</p>
-            <p data-i18n="expDesc">Atención en el servicio de buffet y tareas de mantenimiento durante la temporada de verano.</p>
+            <p data-i18n="expDesc">Desde los 17 años experimentando en el mundo laboral. Era el único menor en la plantilla.</p>
           </article>
         </div>
       </div>
@@ -234,15 +234,12 @@
           <p class="section-lead" data-i18n="projLead">Proyectos, ideas y experimentos en los que he trabajado.</p>
         </div>
 
-        <article class="project-feature">
+        <article class="project-feature project-feature-text">
           <span class="project-bg" aria-hidden="true"></span>
-          <div class="project-media">
-            <img src="assets/unicalendarfotoejemplo.jpeg" width="200" height="200" alt="Imagen destacada del proyecto UniCalender" data-i18n-alt="projectAlt" loading="lazy">
-          </div>
           <div class="project-body">
-            <p class="project-meta" data-i18n="projMeta">PROYECTO 01 · Open source · 2026</p>
-            <h3>UniCalender</h3>
-            <p data-i18n="projDesc">Calendario local y personalizable para organizar asignaturas, horarios, horas de estudio, metas y rutina semanal. Nació como herramienta personal y se publicó sin datos personales para que cualquiera pueda descargarlo y configurarlo desde cero.</p>
+            <p class="project-meta" data-i18n="projMeta">PROYECTO 01 · Mi primer proyecto · 2026</p>
+            <h3>UniCalendar</h3>
+            <p data-i18n="projDesc">Mi primer proyecto y el que guarda un lugar especial en mi corazón. Empezó como una herramienta personal para organizar asignaturas, horarios, horas de estudio, metas y rutina semanal, y acabó publicándose sin datos personales para que cualquiera pueda descargarlo y configurarlo desde cero. Me he ayudado de la IA, pero aprendiendo cada paso que se hacía: no fue un atajo, fue una forma de entender y construir yo mismo cada pieza.</p>
             <dl class="project-facts">
               <div><dt data-i18n="projRoleLabel">Mi participación</dt><dd data-i18n="projRole">Autor y mantenedor</dd></div>
               <div><dt data-i18n="projTechLabel">Tecnologías</dt><dd>Node.js, JavaScript, HTML, CSS, iCal</dd></div>
@@ -254,6 +251,23 @@
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
               </a>
               <a class="btn btn-ghost magnet" href="https://github.com/SergioLopezSoler/UniCalender/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer"><span data-i18n="projBtnZip">Descargar ZIP</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-feature project-feature-channel">
+          <div class="project-media">
+            <img src="assets/portada3.jpeg" width="200" height="200" alt="Portada del canal de YouTube Podcast Informática" data-i18n-alt="portfolioYoutubeAlt" loading="lazy">
+          </div>
+          <div class="project-body">
+            <p class="project-meta" data-i18n="portfolioYoutubeMeta">PROYECTO 02 · Canal de YouTube · En curso</p>
+            <h3 data-i18n="youtubeTitle">Podcast Informática</h3>
+            <p data-i18n="portfolioYoutubeDesc">Un canal que llevo con amigos: hablamos de informática con vigor, compartimos lo que aprendemos y comentamos el día a día de la carrera. También es mi forma de practicar cómo explicar ideas técnicas y de construir comunidad alrededor de lo que me apasiona.</p>
+            <div class="project-actions">
+              <a class="btn btn-accent magnet" href="https://www.youtube.com/@podcastinformatica" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="youtubeLink">Visitar el canal</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
             </div>
           </div>
         </article>
@@ -301,12 +315,12 @@
           <span class="achievement-bg" aria-hidden="true"></span>
           <svg class="icon icon-large" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h8M9 17h6l1-6H8l1 6ZM12 3v8M8 7h8"/></svg>
           <h3 data-i18n="ach2Title">Club de ajedrez</h3>
-          <p data-i18n="ach2Desc">Fundador del Club Ingeniería Informática Almería en Chess.com.</p>
+          <p data-i18n="ach2Desc">Fundador del Club Ingeniería Informática Almería, un punto de encuentro para jugar y compartir intereses.</p>
         </article>
         <article class="card achievement-card achievement-card-uni">
           <span class="achievement-bg" aria-hidden="true"></span>
           <svg class="icon icon-large" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
-          <h3>UniCalender</h3>
+          <h3>UniCalendar</h3>
           <p data-i18n="ach3Desc">Proyecto personal publicado como open source bajo licencia MIT.</p>
         </article>
       </div>
@@ -321,14 +335,23 @@
         </div>
 
         <div class="gallery" id="galeria">
-          <button class="gallery-item gallery-item-wide" type="button" data-src="assets/185701950.jpg" data-i18n-aria="gallery1" aria-label="Abrir fotografía 1">
-            <img src="assets/185701950.jpg" width="200" height="200" alt="Fotografía personal 1" data-i18n-alt="galleryAlt1" loading="lazy">
+          <button class="gallery-item gallery-item-wide" type="button" data-src="assets/185701950.jpg" data-i18n-aria="gallery1" data-i18n-caption="galleryCap1" aria-label="Abrir fotografía de viajes en familia">
+            <img src="assets/185701950.jpg" width="200" height="200" alt="Viajes en familia" data-i18n-alt="galleryAlt1" loading="lazy">
+            <span class="gallery-theme" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M2 16 22 6l-6 14-3-6-7-2Z"/></svg>
+            </span>
           </button>
-          <button class="gallery-item" type="button" data-src="assets/185701950.jpg" data-i18n-aria="gallery2" aria-label="Abrir fotografía 2">
-            <img src="assets/185701950.jpg" width="200" height="200" alt="Fotografía personal 2" data-i18n-alt="galleryAlt2" loading="lazy">
+          <button class="gallery-item" type="button" data-src="assets/185701950.jpg" data-i18n-aria="gallery2" data-i18n-caption="galleryCap2" aria-label="Abrir fotografía de media maratón">
+            <img src="assets/185701950.jpg" width="200" height="200" alt="Media maratón" data-i18n-alt="galleryAlt2" loading="lazy">
+            <span class="gallery-theme" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 21l5-2.5L17 21l-1.5-6.5"/></svg>
+            </span>
           </button>
-          <button class="gallery-item" type="button" data-src="assets/185701950.jpg" data-i18n-aria="gallery3" aria-label="Abrir fotografía 3">
-            <img src="assets/185701950.jpg" width="200" height="200" alt="Fotografía personal 3" data-i18n-alt="galleryAlt3" loading="lazy">
+          <button class="gallery-item" type="button" data-src="assets/185701950.jpg" data-i18n-aria="gallery3" data-i18n-caption="galleryCap3" aria-label="Abrir fotografía de lectura">
+            <img src="assets/185701950.jpg" width="200" height="200" alt="Lectura" data-i18n-alt="galleryAlt3" loading="lazy">
+            <span class="gallery-theme" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 6c-2.5-1.6-6-1.8-9-1v13c3-.8 6.5-.6 9 1 2.5-1.6 6-1.8 9-1V5c-3-.8-6.5-.6-9 1ZM12 6v13"/></svg>
+            </span>
           </button>
         </div>
 
@@ -339,7 +362,7 @@
           <div class="interest-copy">
             <p class="card-label" data-i18n="chessLabel">Ajedrez</p>
             <h3 data-i18n="interestTitle">Club Ingeniería Informática Almería</h3>
-            <p data-i18n="interestDesc">Fundador del club en Chess.com, un lugar para compartir partidas y seguir aprendiendo.</p>
+            <p data-i18n="interestDesc">Empezó como un juego entre amigos, pero lo convertimos en una excusa para conocer a personas con nuestros mismos intereses y metas. También subimos Elo, pero me quedo con los ratos y la comunidad que construimos.</p>
             <a class="text-link" href="https://www.chess.com/club/ingenier-a-inform-tica-almer-a" target="_blank" rel="noopener noreferrer">
               <span data-i18n="chessLink">Visitar el club</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
