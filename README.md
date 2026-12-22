@@ -14,7 +14,9 @@ vendor/gsap.min.js          # GSAP 3.15.1 (local)
 vendor/ScrollTrigger.min.js # ScrollTrigger 3.15.1 (local)
 favicon.svg
 assets/185701950.jpg        # Imagen usada en portada, perfil y galería
-assets/portada3.jpeg        # Portada del canal de YouTube (Portfolio y aficiones)
+assets/portada3.jpeg        # Portada del canal de YouTube (Portfolio)
+assets/prueba-musica.svg    # Imagen de prueba del apartado de música
+assets/unicalendarfotoejemplo.jpeg # Fondo translúcido de UniCalendar
 robots.txt
 sitemap.xml
 ```
@@ -32,24 +34,25 @@ sitemap.xml
 - Solo el fondo de la portada sigue al puntero (`data-parallax`); las fotos destacadas flotan con animación propia.
 - Animaciones con GSAP/ScrollTrigger: portada, revelados al hacer scroll, tarjetas, líneas temporales, galería y clips de imagen, más movimiento ambiental continuo de fondos, orbes y distinción de la banda.
 - Botones magnéticos y tarjetas con inclinación sutil al pasar el ratón.
-- Galería con lightbox y fundido; las historias (viajes en familia, media maratón y lectura) aparecen al pinchar, en el pie de la foto; navegación con teclado (`Esc` y flechas).
+- Galería con lightbox y fundido; las historias (viajes en familia, media maratón, lectura y música) aparecen al pinchar, en el pie de la foto; navegación con teclado (`Esc` y flechas).
 - Si GSAP no carga, se mantiene una versión funcional con `IntersectionObserver`.
 
 ## Secciones
 
 - Inicio: portada con imagen de fondo, degradado y acciones.
-- Sobre mí: biografía y datos destacados.
-- Trayectoria: experiencia de verano de 2025.
-- Habilidades: banda animada con ventanita explicativa al pasar el cursor y competencias por categorías.
-- Proyectos: UniCalendar (primer proyecto, open source) y el canal «Podcast Informática».
-- Formación: grado e inglés C1 de Cambridge.
-- Logros: certificación, club de ajedrez y UniCalendar.
-- Experiencias y aficiones: galería con lightbox, club de ajedrez y canal de YouTube «Podcast Informática» con amigos en una sola sección.
-- Contacto: correo, LinkedIn, GitHub e Instagram.
+- 01 Quien soy: biografía y datos destacados.
+- 02 Mi formación: grado e inglés C1 de Cambridge.
+- 03 Mi trayectoria: experiencia de verano de 2025.
+- Pasarela de habilidades: banda animada con pastillas grandes y ventanita explicativa al pasar el cursor.
+- 04 Lo que sé hacer: competencias por categorías.
+- 05 Portfolio: UniCalendar (primer proyecto, open source) y la tarjeta del canal «Podcast Informática» con fondo rojo y logo de YouTube.
+- 06 Reconocimientos: certificación, club de ajedrez y UniCalendar.
+- 07 Experiencias y aficiones: galería con lightbox (viajes en familia, media maratón, lectura y música) y club de ajedrez.
+- 08 Contacto: correo, LinkedIn, GitHub, Instagram y YouTube.
 
 ## Notas
 
 - Las secciones sin contenido real (publicaciones y testimonios) no se muestran.
 - El formulario de contacto no se ha añadido: no hay un servicio de envío configurado. El enlace de email funciona con `mailto:`.
-- La imagen `assets/185701950.jpg` es la facilitada para todas las imágenes. Su resolución es 200×200 px; conviene sustituirla por una versión de alta resolución para la portada y la galería.
+- Las imágenes de prueba `assets/185701950.jpg` (200×200 px) y `assets/prueba-musica.svg` están pendientes de sustituir por fotos reales.
 - Se respeta `prefers-reduced-motion`: las animaciones y el cursor decorativo se desactivan si el sistema lo pide.
