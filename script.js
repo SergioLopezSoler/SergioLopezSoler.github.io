@@ -20,14 +20,10 @@
       navProyectos: "Portfolio",
       navExperiencias: "Experiencias y aficiones",
       navContacto: "Contacto",
-      heroBadges: "Reconocimientos y proyectos",
-      heroEyebrow: "Hola, soy",
       heroSubtitle: "Estudiante de Grado en Ingeniería Informática · Universidad de Almería",
       heroText: "Me apasiona la ingeniería del software. Combino programación, bases de datos y sistemas informáticos para desarrollar proyectos, explorar nuevas ideas y seguir aprendiendo.",
       heroLocation: "Almería, España",
       heroStatus: "Trabajando en nuevos proyectos",
-      badge1: "Inglés C1 · Cambridge",
-      badge2: "UniCalendar · open source",
       heroBtn1: "Conóceme",
       heroBtn2: "Contactar",
       aboutEyebrow: "01 / Quien soy",
@@ -120,11 +116,12 @@
       galleryAlt4: "Música",
       galleryCap1: "Viajes en familia\nMi familia me ha hecho ser quien soy. Viajar juntos nos da momentos de calidad: desconectar, conocer lugares nuevos y llevarme historias que se quedan para siempre.",
       galleryCap2: "Media maratón\nUno de mis retos deportivos más especiales: correr una media maratón. Entrenar, sostener el ritmo y cruzar la meta me enseñó que la constancia pesa más que la velocidad.",
-      galleryCap3: "Lectura\nUn hábito que estoy intentando recuperar. Siempre he sido más de letras que de números; la informática me ha sorprendido siendo una ingeniería lógica.",
+      galleryCap3: "Lectura\nUn hábito que estoy intentando recuperar. Siempre he sido más de letras que de números; la informática me ha sorprendido siendo una ingeniería lógica. Tengo cuenta en Goodreads: si quieres, añádeme con la invitación de abajo.",
+      goodreadsInvite: "Añádeme en Goodreads",
       galleryCap4: "Música\nHábito perdido por la falta de tiempo y la distancia cuando empecé la carrera. Era trompeta en dos bandas de música al mismo tiempo, Turre y Mojácar.",
       interestAlt: "Afición: ajedrez",
       chessLabel: "Ajedrez",
-      interestTitle: "Club Ingeniería Informática Almería",
+      interestTitle: "Fundado el Club Ingeniería Informática Almería",
       interestDesc: "Empezó como un juego entre amigos, pero nos sirvió para conocer a personas con nuestros mismos intereses y metas. También subimos Elo, pero me quedo con los ratos y la comunidad que construimos.",
       chessLink: "Visitar el club",
       youtubeAlt: "Afición: canal de YouTube",
@@ -160,14 +157,10 @@
       navProyectos: "Portfolio",
       navExperiencias: "Experiences & interests",
       navContacto: "Contact",
-      heroBadges: "Awards and projects",
-      heroEyebrow: "Hello, I'm",
       heroSubtitle: "Computer Engineering undergraduate · University of Almería",
       heroText: "I'm passionate about software engineering. I combine programming, databases and computer systems to build projects, explore new ideas and keep learning.",
       heroLocation: "Almería, Spain",
       heroStatus: "Working on new projects",
-      badge1: "C1 English · Cambridge",
-      badge2: "UniCalendar · open source",
       heroBtn1: "Meet me",
       heroBtn2: "Get in touch",
       aboutEyebrow: "01 / Who I am",
@@ -260,11 +253,12 @@
       galleryAlt4: "Music",
       galleryCap1: "Family trips\nMy family has made me who I am. Travelling together gives us quality time: switching off, discovering new places and bringing home stories that stay with me.",
       galleryCap2: "Half marathon\nOne of my most meaningful sporting challenges: running a half marathon. Training, holding the pace and crossing the finish line taught me that consistency matters more than speed.",
-      galleryCap3: "Reading\nA habit I'm trying to pick back up. I've always been more into words than numbers; computer science surprised me as a logical kind of engineering.",
+      galleryCap3: "Reading\nA habit I'm trying to pick back up. I've always been more into words than numbers; computer science surprised me as a logical kind of engineering. I'm on Goodreads: feel free to add me with the invite link below.",
+      goodreadsInvite: "Add me on Goodreads",
       galleryCap4: "Music\nA habit I lost to lack of time and distance when I started university. I played trumpet in two bands at the same time, in Turre and Mojácar.",
       interestAlt: "Interest: chess",
       chessLabel: "Chess",
-      interestTitle: "Club Ingeniería Informática Almería",
+      interestTitle: "Founded Club Ingeniería Informática Almería",
       interestDesc: "It started as a game between friends, and it helped us meet people who share our interests and goals. We climbed the Elo ladder too, but what I keep are the good times and the community we built.",
       chessLink: "Visit the club",
       youtubeAlt: "Interest: YouTube channel",
@@ -316,6 +310,7 @@
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightbox-img");
   var lightboxCaption = document.getElementById("lightbox-caption");
+  var lightboxLink = document.getElementById("lightbox-link");
   var lightboxClose = document.getElementById("lightbox-close");
   var marquee = document.querySelector(".marquee");
   var tooltip = document.getElementById("skill-tooltip");
@@ -352,6 +347,11 @@
     seleccionar("[data-i18n-caption]").forEach(function (elemento) {
       var valor = dic[elemento.getAttribute("data-i18n-caption")];
       if (typeof valor === "string") elemento.setAttribute("data-caption-texto", valor);
+    });
+
+    seleccionar("[data-i18n-link-label]").forEach(function (elemento) {
+      var valor = dic[elemento.getAttribute("data-i18n-link-label")];
+      if (typeof valor === "string") elemento.setAttribute("data-link-texto", valor);
     });
 
     var metaDesc = document.querySelector('meta[name="description"]');
@@ -476,6 +476,16 @@
     lightboxImg.alt = imagen.alt;
     if (lightboxCaption) {
       lightboxCaption.textContent = boton.getAttribute("data-caption-texto") || imagen.alt;
+    }
+    if (lightboxLink) {
+      var enlace = boton.getAttribute("data-link");
+      if (enlace) {
+        lightboxLink.href = enlace;
+        lightboxLink.textContent = boton.getAttribute("data-link-texto") || "";
+        lightboxLink.hidden = false;
+      } else {
+        lightboxLink.hidden = true;
+      }
     }
 
     if (animar && gsapActivo) {
@@ -646,11 +656,8 @@
 
     var heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
     heroTl
-      .from(".hero-eyebrow", { y: 18, opacity: 0, duration: 0.7 })
-      .from(".linea-titulo > span", { yPercent: 115, opacity: 0, duration: 1.05, stagger: 0.12 }, "-=0.42")
+      .from(".linea-titulo > span", { yPercent: 115, opacity: 0, duration: 1.05, stagger: 0.12 })
       .from(".hero-subtitle", { y: 22, opacity: 0, duration: 0.8 }, "-=0.68")
-      .from(".hero-text", { y: 22, opacity: 0, duration: 0.8 }, "-=0.62")
-      .from(".hero-meta", { y: 18, opacity: 0, duration: 0.7 }, "-=0.58")
       .from(".hero-actions .btn", { y: 18, opacity: 0, duration: 0.7, stagger: 0.1 }, "-=0.44");
 
     gsap.from(".hero-bg-image", { scale: 1.2, opacity: 0.25, duration: 2.4, ease: "power2.out" });
@@ -786,7 +793,7 @@
     }
 
     function asegurarVisibilidad() {
-      seleccionar(".hero-eyebrow, .linea-titulo > span, .hero-subtitle, .hero-text, .hero-meta, .hero-actions .btn, .section-head > *, .grid-3 > *, .contact-links > *, .timeline > *, .about-media, .project-media, .interest-media, .project-body > *, .interest-copy > *, .gallery > *").forEach(function (el) {
+      seleccionar(".linea-titulo > span, .hero-subtitle, .hero-actions .btn, .section-head > *, .grid-3 > *, .contact-links > *, .timeline > *, .about-media, .project-media, .interest-media, .project-body > *, .interest-copy > *, .gallery > *").forEach(function (el) {
         var estilo = window.getComputedStyle(el);
         if (parseFloat(estilo.opacity) < 0.05) {
           gsap.set(el, { clearProps: "all" });

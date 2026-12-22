@@ -34,16 +34,16 @@ sitemap.xml
 - Solo el fondo de la portada sigue al puntero (`data-parallax`); las fotos destacadas flotan con animación propia.
 - Animaciones con GSAP/ScrollTrigger: portada, revelados al hacer scroll, tarjetas, líneas temporales, galería y clips de imagen, más movimiento ambiental continuo de fondos, orbes y distinción de la banda.
 - Botones magnéticos y tarjetas con inclinación sutil al pasar el ratón.
-- Galería con lightbox y fundido; las historias (viajes en familia, media maratón, lectura y música) aparecen al pinchar, en el pie de la foto; navegación con teclado (`Esc` y flechas).
+- Galería con lightbox y fundido; las historias (viajes en familia, media maratón, lectura y música) aparecen al pinchar, en el pie de la foto; la de lectura incluye el enlace de invitación a Goodreads; navegación con teclado (`Esc` y flechas).
 - Si GSAP no carga, se mantiene una versión funcional con `IntersectionObserver`.
 
 ## Secciones
 
-- Inicio: portada con imagen de fondo, degradado y acciones.
-- 01 Quien soy: biografía y datos destacados.
+- Inicio: portada ligera con imagen de fondo, degradado y dos acciones.
+- 01 Quien soy: biografía, pasión por el software, ubicación, estado y datos destacados.
+- Pasarela de habilidades: banda animada entre Quien soy y Mi formación, con pastillas grandes y ventanita explicativa al pasar el cursor.
 - 02 Mi formación: grado e inglés C1 de Cambridge.
 - 03 Mi trayectoria: experiencia de verano de 2025.
-- Pasarela de habilidades: banda animada con pastillas grandes y ventanita explicativa al pasar el cursor.
 - 04 Lo que sé hacer: competencias por categorías.
 - 05 Portfolio: UniCalendar (primer proyecto, open source) y la tarjeta del canal «Podcast Informática» con fondo rojo y logo de YouTube.
 - 06 Reconocimientos: certificación, club de ajedrez y UniCalendar.

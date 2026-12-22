@@ -508,10 +508,6 @@ body.cursor-claro .cursor-dot {
   text-transform: uppercase;
 }
 
-.hero-eyebrow {
-  color: var(--gold-light);
-}
-
 .hero h1 {
   font-size: clamp(3.2rem, 8vw, 7rem);
   font-weight: 700;
@@ -532,20 +528,13 @@ body.cursor-claro .cursor-dot {
 }
 
 .hero-subtitle {
-  max-width: 680px;
-  margin-bottom: 18px;
+  max-width: 760px;
+  margin-bottom: 36px;
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 2vw, 1.4rem);
   font-weight: 500;
   line-height: 1.4;
   color: var(--ivory);
-}
-
-.hero-text {
-  max-width: 640px;
-  margin-bottom: 24px;
-  color: rgba(237, 228, 212, 0.76);
-  font-size: 1rem;
 }
 
 .hero-meta {
@@ -581,29 +570,6 @@ body.cursor-claro .cursor-dot {
   border-radius: 50%;
   background: var(--gold-light);
   animation: latido 2.4s ease-in-out infinite;
-}
-
-.hero-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 32px;
-}
-
-.hero-badge {
-  padding: 5px 11px;
-  border: 1px solid rgba(227, 201, 137, 0.24);
-  border-radius: 999px;
-  background: rgba(16, 14, 12, 0.35);
-  color: rgba(237, 228, 212, 0.78);
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
-  opacity: 0;
-  animation: flotarBadge 5s ease-in-out infinite alternate, aparecerBadge 0.6s ease-out forwards;
-}
-
-.hero-badge:nth-child(2) {
-  animation-delay: -2.5s, 0.15s;
 }
 
 .hero-actions {
@@ -714,6 +680,14 @@ body.cursor-claro .cursor-dot {
 .about-copy p + p {
   margin-top: 18px;
   color: var(--muted);
+}
+
+.about-copy .hero-text {
+  margin: 18px 0 0;
+}
+
+.about-copy .hero-meta {
+  margin: 20px 0 0;
 }
 
 .about-facts {
@@ -1343,6 +1317,31 @@ body.cursor-claro .cursor-dot {
   font-weight: 600;
 }
 
+.lightbox-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border: 1px solid rgba(227, 201, 137, 0.45);
+  border-radius: 999px;
+  background: rgba(227, 201, 137, 0.1);
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-link:hover,
+.lightbox-link:focus-visible {
+  background: var(--gold-soft);
+  border-color: var(--gold-light);
+  outline: none;
+}
+
+.lightbox-link[hidden] {
+  display: none !important;
+}
+
 .lightbox button {
   display: grid;
   place-items: center;
@@ -1413,16 +1412,7 @@ body.cursor-claro .cursor-dot {
   to { transform: translate3d(-32px, 28px, 0) scale(0.94); }
 }
 
-@keyframes flotarBadge {
-  from { transform: translateY(0); }
-  to { transform: translateY(-5px); }
-}
-
 @keyframes aparecerOrb {
-  to { opacity: 1; }
-}
-
-@keyframes aparecerBadge {
   to { opacity: 1; }
 }
 
