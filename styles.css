@@ -792,21 +792,66 @@ body.cursor-claro .cursor-dot {
 .marquee-group {
   display: flex;
   flex: 0 0 auto;
-  gap: 10px;
-  padding-right: 10px;
+  gap: 16px;
+  padding-right: 16px;
 }
 
 .marquee-pill {
   display: inline-flex;
   align-items: center;
-  padding: 7px 16px;
+  padding: 7px 32px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--panel-2);
   color: var(--ivory);
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
+  cursor: help;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.marquee-pill:hover,
+.marquee-pill:focus-visible {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold-light);
+  outline: none;
+}
+
+/* Ventanita explicativa de cada habilidad (fuera del overflow de la banda). */
+.skill-tooltip {
+  position: fixed;
+  z-index: 120;
+  max-width: min(330px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid rgba(227, 201, 137, 0.45);
+  border-radius: 12px;
+  background: rgba(20, 18, 15, 0.97);
+  box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.85);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  backdrop-filter: blur(10px);
+}
+
+.skill-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-tooltip::before {
+  content: attr(data-titulo);
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 /* Tarjetas y etiquetas */

@@ -51,6 +51,18 @@
       sEnglish: "Inglés C1",
       sOS: "Sistemas Operativos",
       sEDA: "EDA",
+      tipJava: "He trabajado con Java en proyectos de la carrera: orientación a objetos, estructuras de datos y programas de consola. Es el lenguaje con el que más he practicado la lógica y el diseño de clases.",
+      tipC: "Uso C para acercarme a la máquina: memoria, punteros, arrays y gestión manual de recursos. Me ayuda a entender cómo se comporta un programa por debajo de las capas altas.",
+      tipSQL: "Trabajo con bases de datos relacionales: consultas, joins, normalización y diseño de esquemas. Lo uso tanto en ejercicios académicos como para guardar y consultar datos de mis proyectos.",
+      tipUML: "Uso diagramas UML (clases, secuencia y casos de uso) para planificar antes de programar y documentar la arquitectura de un sistema, sobre todo con Visual Paradigm.",
+      tipLinux: "Manejo entornos Linux y la terminal a diario: permisos, procesos, scripts y herramientas de desarrollo. Me resulta cómodo tanto para practicar como para desplegar proyectos.",
+      tipGit: "Uso Git para llevar el control de versiones: ramas, commits, fusiones y resolución de conflictos. Es la base de mi flujo de trabajo, tanto individual como en equipo.",
+      tipGitHub: "Publico y mantengo mis proyectos en GitHub, incluido UniCalender: releases, issues, GitHub Pages y workflows de publicación automatizada.",
+      tipNode: "Con Node.js desarrollo herramientas y servidores en JavaScript, incluida la aplicación local de UniCalender. Me permite reutilizar el mismo lenguaje en cliente y servidor.",
+      tipJS: "JavaScript es el lenguaje que uso para la lógica de la web y de mis aplicaciones: interfaces interactivas, persistencia local y sincronización con servicios externos.",
+      tipHTML: "Es la base de cada interfaz que construyo: estructura semántica, accesibilidad y formularios. Cuido que el contenido esté bien organizado y sea usable en cualquier dispositivo.",
+      tipOS: "He trabajado con diferentes sistemas operativos: Windows y Linux. Estoy acostumbrado a su uso y entiendo su procesamiento interno, con hilos, semáforos, buses y el uso de memoria.",
+      tipEDA: "He cursado Electrónica Digital y Analógica: circuitos, puertas lógicas, señales y simulación. Me da la visión de cómo el software se apoya en el hardware.",
       sDB: "Bases de Datos",
       trayEyebrow: "02 / Trayectoria",
       trayTitle: "Mi trayectoria",
@@ -174,6 +186,18 @@
       sEnglish: "C1 English",
       sOS: "Operating Systems",
       sEDA: "EDA",
+      tipJava: "I have used Java in coursework: object-oriented programming, data structures and console applications. It is the language I have practised logic and class design with the most.",
+      tipC: "I use C to get closer to the machine: memory, pointers, arrays and manual resource management. It helps me understand what a program does underneath higher-level layers.",
+      tipSQL: "I work with relational databases: queries, joins, normalisation and schema design, both in academic exercises and to store and query data in my own projects.",
+      tipUML: "I use UML diagrams (class, sequence and use case) to plan before coding and to document a system's architecture, mostly with Visual Paradigm.",
+      tipLinux: "I use Linux and the terminal daily: permissions, processes, scripts and development tools, both for studying and for deploying projects.",
+      tipGit: "I use Git for version control: branches, commits, merges and conflict resolution. It is the foundation of my workflow, solo and in teams.",
+      tipGitHub: "I publish and maintain my projects on GitHub, including UniCalender: releases, issues, GitHub Pages and automated publishing workflows.",
+      tipNode: "With Node.js I build tools and servers in JavaScript, including UniCalender's local app. It lets me use the same language on both client and server.",
+      tipJS: "JavaScript drives the logic of my web apps and interfaces: interactive UI, local persistence and syncing with external services.",
+      tipHTML: "It is the foundation of every interface I build: semantic structure, accessibility and forms, keeping content well organised and usable on any device.",
+      tipOS: "I have worked with different operating systems: Windows and Linux. I am used to working with them and I understand their internal operation, with threads, semaphores, buses and memory management.",
+      tipEDA: "I have studied Digital and Analogue Electronics: circuits, logic gates, signals and simulation. It gives me a view of how software relies on hardware.",
       sDB: "Databases",
       trayEyebrow: "02 / Experience",
       trayTitle: "My journey",
@@ -283,6 +307,9 @@
   var lightboxImg = document.getElementById("lightbox-img");
   var lightboxCaption = document.getElementById("lightbox-caption");
   var lightboxClose = document.getElementById("lightbox-close");
+  var marquee = document.querySelector(".marquee");
+  var tooltip = document.getElementById("skill-tooltip");
+  var pillActiva = null;
 
   function setMenuLabel(abierto) {
     if (!menuToggle) return;
@@ -330,6 +357,13 @@
     setMenuLabel(!!menu && menu.classList.contains("abierto"));
 
     if (lightbox && !lightbox.hidden) mostrarFoto(false);
+    if (tooltip && pillActiva) {
+      var claveActiva = pillActiva.getAttribute("data-i18n-tip");
+      if (claveActiva && typeof dic[claveActiva] === "string") {
+        tooltip.setAttribute("data-titulo", pillActiva.textContent);
+        tooltip.textContent = dic[claveActiva];
+      }
+    }
 
     try {
       window.localStorage.setItem("sls-idioma", idioma);
@@ -754,6 +788,65 @@
     });
     ScrollTrigger.refresh();
     window.setTimeout(asegurarVisibilidad, 3000);
+  }
+
+  function ocultarTooltip() {
+    if (!tooltip) return;
+    tooltip.classList.remove("is-visible");
+    tooltip.hidden = true;
+    pillActiva = null;
+  }
+
+  function mostrarTooltip(pill) {
+    if (!tooltip) return;
+    var clave = pill.getAttribute("data-i18n-tip");
+    var texto = clave ? textos[idioma][clave] : null;
+    if (typeof texto !== "string") return;
+
+    pillActiva = pill;
+    tooltip.setAttribute("data-titulo", pill.textContent);
+    tooltip.textContent = texto;
+    tooltip.hidden = false;
+
+    var rect = pill.getBoundingClientRect();
+    var ancho = tooltip.offsetWidth;
+    var alto = tooltip.offsetHeight;
+    var margen = 12;
+    var izquierda = Math.min(Math.max(margen, rect.left + rect.width / 2 - ancho / 2), window.innerWidth - ancho - margen);
+    var arriba = rect.top - alto - 12;
+    if (arriba < margen) arriba = rect.bottom + 12;
+    tooltip.style.left = Math.round(izquierda) + "px";
+    tooltip.style.top = Math.round(arriba) + "px";
+    window.requestAnimationFrame(function () {
+      tooltip.classList.add("is-visible");
+    });
+  }
+
+  if (marquee && tooltip) {
+    marquee.addEventListener("pointerover", function (evento) {
+      var pill = evento.target && evento.target.closest ? evento.target.closest(".marquee-pill") : null;
+      if (pill && pill !== pillActiva) mostrarTooltip(pill);
+    });
+    marquee.addEventListener("pointerout", function (evento) {
+      var pill = evento.target && evento.target.closest ? evento.target.closest(".marquee-pill") : null;
+      if (!pill) return;
+      var siguiente = evento.relatedTarget && evento.relatedTarget.closest ? evento.relatedTarget.closest(".marquee-pill") : null;
+      if (siguiente === pill) return;
+      ocultarTooltip();
+    });
+    marquee.addEventListener("focusin", function (evento) {
+      var pill = evento.target && evento.target.closest ? evento.target.closest(".marquee-pill") : null;
+      if (pill) mostrarTooltip(pill);
+    });
+    marquee.addEventListener("focusout", ocultarTooltip);
+    marquee.addEventListener("click", function (evento) {
+      var pill = evento.target && evento.target.closest ? evento.target.closest(".marquee-pill") : null;
+      if (!pill) return;
+      if (pillActiva === pill && !tooltip.hidden) ocultarTooltip();
+      else mostrarTooltip(pill);
+    });
+    window.addEventListener("scroll", ocultarTooltip, { passive: true });
+    window.addEventListener("resize", ocultarTooltip);
   }
 
   iniciarAnimaciones();
