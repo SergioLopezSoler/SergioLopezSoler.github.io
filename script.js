@@ -42,7 +42,7 @@
       factStatus: "Estado",
       factStatusVal: "Trabajando en nuevos proyectos",
       marqueeLabel: "Habilidades y tecnologías principales",
-      sEnglish: "Inglés C1",
+      marqueeHint: "Coloque el cursor sobre una habilidad para ampliarla",
       sOS: "Sistemas Operativos",
       sEDA: "Estructuras de Datos y Algoritmos",
       tipJava: "He trabajado con Java en proyectos de la carrera: orientación a objetos, estructuras de datos y programas de consola. Es el lenguaje con el que más he practicado la lógica y el diseño de clases.",
@@ -58,6 +58,10 @@
       tipOS: "He trabajado con diferentes sistemas operativos: Windows y Linux. Estoy acostumbrado a su uso y entiendo su procesamiento interno, con hilos, semáforos, buses y el uso de memoria.",
       tipEDA: "He cursado Estructuras de Datos y Algoritmos: listas, pilas, colas, árboles, grafos y análisis de complejidad. Es la base para elegir cómo representar la información y resolver problemas de forma eficiente.",
       sDB: "Bases de Datos",
+      sOO: "Orientación a objetos",
+      sSQL: "Consultas SQL",
+      sUML: "Diagramas UML",
+      sMem: "Gestión de memoria",
       trayEyebrow: "03 / Mi trayectoria",
       trayTitle: "Mi trayectoria",
       expMeta: "EXPERIENCIA 01 · Verano de 2025",
@@ -70,8 +74,8 @@
       skillCat1Desc: "Lenguajes, modelado y bases de los sistemas.",
       skillCat2: "Herramientas y software",
       skillCat2Desc: "Entornos y herramientas que uso habitualmente.",
-      skillCat3: "Idiomas",
-      skillCat3Desc: "Certificación oficial de inglés.",
+      skillCat3: "Práctica de la carrera",
+      skillCat3Desc: "Proyectos y ejercicios de la Universidad de Almería, de la programación al diseño de sistemas.",
       projEyebrow: "05 / Portfolio",
       projTitle: "Cosas que he creado",
       projMeta: "PROYECTO 01 · Mi primer proyecto · 2026",
@@ -88,15 +92,13 @@
       eduMeta1: "En curso · 2.º curso",
       eduTitle1: "Grado en Ingeniería Informática",
       eduDesc1: "Base consolidada de primer y segundo curso, con foco en programación e ingeniería del software.",
-      eduMeta2: "Certificación",
       eduTitle2: "Inglés C1 · Cambridge",
+      eduDesc2: "Certificate in Advanced English (CAE).",
       achEyebrow: "06 / Reconocimientos",
       achTitle: "Algunos logros",
-      ach1Title: "Inglés C1",
-      ach1Desc: "Certificate in Advanced English, Cambridge.",
-      ach2Title: "Club de ajedrez",
-      ach2Desc: "Fundador del Club Ingeniería Informática Almería, un punto de encuentro para jugar y compartir intereses.",
-      ach3Desc: "Proyecto personal publicado como open source bajo licencia MIT.",
+      ach1Title: "Club de ajedrez",
+      ach1Desc: "Fundador del Club Ingeniería Informática Almería, un punto de encuentro para jugar y compartir intereses.",
+      ach2Desc: "Proyecto personal publicado como open source bajo licencia MIT.",
       comboEyebrow: "07 / Experiencias y aficiones",
       comboTitle: "Momentos y pasiones",
       comboLead: "Viajes en familia, media maratón, lectura, música y ajedrez.",
@@ -109,16 +111,21 @@
       galleryAlt3: "Lectura",
       galleryAlt4: "Música",
       galleryCap1: "Viajes en familia\nMi familia me ha hecho ser quien soy. Viajar juntos nos da momentos de calidad: desconectar, conocer lugares nuevos y llevarme historias que se quedan para siempre.",
+      caminoAlt: "Camino de Santiago, 300 km",
+      caminoCaption: "Camino de Santiago · 300 km\nOtro viaje que se queda conmigo: recorrer 300 kilómetros del Camino de Santiago.",
       galleryCap2: "Media maratón\nUno de mis retos deportivos más especiales: correr una media maratón. Entrenar, sostener el ritmo y cruzar la meta me enseñó que la constancia pesa más que la velocidad.",
       galleryCap3: "Lectura\nUn hábito que estoy intentando recuperar. Siempre he sido más de letras que de números; la informática me ha sorprendido siendo una ingeniería lógica. Tengo cuenta en Goodreads: si quieres, añádeme con la invitación de abajo.",
       goodreadsInvite: "Añádeme en Goodreads",
       galleryCap4: "Música\nHábito perdido por la falta de tiempo y la distancia cuando empecé la carrera. Era trompeta en dos bandas de música al mismo tiempo, Turre y Mojácar.",
       interestAlt: "Afición: ajedrez",
       chessLabel: "Ajedrez",
+      chessPhoto1: "Torneo de ajedrez de pequeño",
+      chessPhoto2: "Otro torneo de ajedrez de pequeño",
+      chessPhoto3: "Ajedrez en el instituto",
       interestTitle: "Fundado el Club Ingeniería Informática Almería",
-      interestDesc: "Empezó como un juego entre amigos, pero nos sirvió para conocer a personas con nuestros mismos intereses y metas. También subimos Elo, pero me quedo con los ratos y la comunidad que construimos.",
+      interestDesc: "Juego al ajedrez desde pequeño y en el instituto gané torneos; ese hobby me acompañó hasta la universidad y acabó convirtiéndose en el Club Ingeniería Informática Almería. Empezó como un juego entre amigos, pero nos sirvió para conocer a personas con nuestros mismos intereses y metas. También subimos Elo, pero me quedo con los ratos y la comunidad que construimos.",
       chessLink: "Visitar el club",
-      youtubeAlt: "Afición: canal de YouTube",
+      youtubeAlt: "Portada del canal Podcast Informática",
       youtubeLabel: "YouTube",
       youtubeTitle: "Podcast Informática",
       youtubeDesc: "Un canal que llevo con amigos: hablamos de informática con vigor, compartimos lo que aprendemos y comentamos el día a día de la carrera.",
@@ -172,7 +179,7 @@
       factStatus: "Status",
       factStatusVal: "Working on new projects",
       marqueeLabel: "Main skills and technologies",
-      sEnglish: "C1 English",
+      marqueeHint: "Hover over a skill to expand it",
       sOS: "Operating Systems",
       sEDA: "Data Structures and Algorithms",
       tipJava: "I have used Java in coursework: object-oriented programming, data structures and console applications. It is the language I have practised logic and class design with the most.",
@@ -188,6 +195,10 @@
       tipOS: "I have worked with different operating systems: Windows and Linux. I am used to working with them and I understand their internal operation, with threads, semaphores, buses and memory management.",
       tipEDA: "I have studied Data Structures and Algorithms: lists, stacks, queues, trees, graphs and complexity analysis. It is the foundation for choosing how to represent information and solve problems efficiently.",
       sDB: "Databases",
+      sOO: "Object-oriented programming",
+      sSQL: "SQL queries",
+      sUML: "UML diagrams",
+      sMem: "Memory management",
       trayEyebrow: "03 / My journey",
       trayTitle: "My journey",
       expMeta: "WORK EXPERIENCE 01 · Summer 2025",
@@ -200,8 +211,8 @@
       skillCat1Desc: "Languages, modelling and systems fundamentals.",
       skillCat2: "Tools and software",
       skillCat2Desc: "Environments and tools I use regularly.",
-      skillCat3: "Languages",
-      skillCat3Desc: "Official English certification.",
+      skillCat3: "Coursework practice",
+      skillCat3Desc: "Projects and exercises at the University of Almería, from programming to system design.",
       projEyebrow: "05 / Portfolio",
       projTitle: "Things I've built",
       projMeta: "PROJECT 01 · My first project · 2026",
@@ -218,15 +229,13 @@
       eduMeta1: "Ongoing · 2nd year",
       eduTitle1: "Computer Engineering degree",
       eduDesc1: "Solid foundations from the first and second year, focused on programming and software engineering.",
-      eduMeta2: "Certification",
       eduTitle2: "C1 English · Cambridge",
+      eduDesc2: "Certificate in Advanced English (CAE).",
       achEyebrow: "06 / Recognition",
       achTitle: "Some achievements",
-      ach1Title: "C1 English",
-      ach1Desc: "Certificate in Advanced English, Cambridge.",
-      ach2Title: "Chess club",
-      ach2Desc: "Founder of Club Ingeniería Informática Almería, a place to play and meet people with shared interests.",
-      ach3Desc: "Personal project released as open source under the MIT licence.",
+      ach1Title: "Chess club",
+      ach1Desc: "Founder of Club Ingeniería Informática Almería, a place to play and meet people with shared interests.",
+      ach2Desc: "Personal project released as open source under the MIT licence.",
       comboEyebrow: "07 / Experiences & interests",
       comboTitle: "Moments and passions",
       comboLead: "Family trips, half marathon, reading, music and chess.",
@@ -239,16 +248,21 @@
       galleryAlt3: "Reading",
       galleryAlt4: "Music",
       galleryCap1: "Family trips\nMy family has made me who I am. Travelling together gives us quality time: switching off, discovering new places and bringing home stories that stay with me.",
+      caminoAlt: "Camino de Santiago, 300 km",
+      caminoCaption: "Camino de Santiago · 300 km\nAnother journey I keep with me: walking 300 kilometres of the Camino de Santiago.",
       galleryCap2: "Half marathon\nOne of my most meaningful sporting challenges: running a half marathon. Training, holding the pace and crossing the finish line taught me that consistency matters more than speed.",
       galleryCap3: "Reading\nA habit I'm trying to pick back up. I've always been more into words than numbers; computer science surprised me as a logical kind of engineering. I'm on Goodreads: feel free to add me with the invite link below.",
       goodreadsInvite: "Add me on Goodreads",
       galleryCap4: "Music\nA habit I lost to lack of time and distance when I started university. I played trumpet in two bands at the same time, in Turre and Mojácar.",
       interestAlt: "Interest: chess",
       chessLabel: "Chess",
+      chessPhoto1: "Chess tournament when I was a child",
+      chessPhoto2: "Another childhood chess tournament",
+      chessPhoto3: "Chess at secondary school",
       interestTitle: "Founded Club Ingeniería Informática Almería",
-      interestDesc: "It started as a game between friends, and it helped us meet people who share our interests and goals. We climbed the Elo ladder too, but what I keep are the good times and the community we built.",
+      interestDesc: "I've played chess since I was a child and won tournaments at secondary school; the hobby followed me to university and eventually became Club Ingeniería Informática Almería. It started as a game between friends, and it helped us meet people who share our interests and goals. We climbed the Elo ladder too, but what I keep are the good times and the community we built.",
       chessLink: "Visit the club",
-      youtubeAlt: "Interest: YouTube channel",
+      youtubeAlt: "Podcast Informática channel cover",
       youtubeLabel: "YouTube",
       youtubeTitle: "Podcast Informática",
       youtubeDesc: "A channel I run with friends: we talk about computer science with real energy, share what we are learning and chat about student life.",
@@ -340,6 +354,16 @@
     seleccionar("[data-i18n-link-label]").forEach(function (elemento) {
       var valor = dic[elemento.getAttribute("data-i18n-link-label")];
       if (typeof valor === "string") elemento.setAttribute("data-link-texto", valor);
+    });
+
+    seleccionar("[data-i18n-sub-alt]").forEach(function (elemento) {
+      var valor = dic[elemento.getAttribute("data-i18n-sub-alt")];
+      if (typeof valor === "string") elemento.setAttribute("data-sub-alt", valor);
+    });
+
+    seleccionar("[data-i18n-sub-caption]").forEach(function (elemento) {
+      var valor = dic[elemento.getAttribute("data-i18n-sub-caption")];
+      if (typeof valor === "string") elemento.setAttribute("data-sub-caption-texto", valor);
     });
 
     var metaDesc = document.querySelector('meta[name="description"]');
@@ -450,26 +474,35 @@
   /* El contenido es visible por defecto; las animaciones son un extra. */
 
   var galeria = seleccionar(".gallery-item");
+  var diapositivas = [];
+  var primerasDiapositiva = [];
+  galeria.forEach(function (boton, i) {
+    primerasDiapositiva[i] = diapositivas.length;
+    diapositivas.push({ boton: boton, sub: false });
+    if (boton.hasAttribute("data-sub-src")) diapositivas.push({ boton: boton, sub: true });
+  });
   var indice = 0;
   var anteriorFoco = null;
   var lightboxCerrando = false;
 
   function mostrarFoto(animar) {
-    if (!lightboxImg || galeria.length === 0) return;
-    var boton = galeria[indice];
+    if (!lightboxImg || diapositivas.length === 0) return;
+    var actual = diapositivas[indice];
+    var boton = actual.boton;
     var imagen = boton.querySelector("img");
     if (!imagen) return;
+    var prefijo = actual.sub ? "sub-" : "";
 
-    lightboxImg.src = boton.getAttribute("data-src") || imagen.src;
-    lightboxImg.alt = imagen.alt;
-    var ancho = imagen.getAttribute("width");
-    var alto = imagen.getAttribute("height");
+    lightboxImg.src = boton.getAttribute("data-" + prefijo + "src") || imagen.src;
+    lightboxImg.alt = boton.getAttribute("data-" + prefijo + "alt") || imagen.alt;
+    var ancho = boton.getAttribute("data-" + prefijo + "width") || imagen.getAttribute("width");
+    var alto = boton.getAttribute("data-" + prefijo + "height") || imagen.getAttribute("height");
     if (ancho && alto) {
       lightboxImg.setAttribute("width", ancho);
       lightboxImg.setAttribute("height", alto);
     }
     if (lightboxCaption) {
-      lightboxCaption.textContent = boton.getAttribute("data-caption-texto") || imagen.alt;
+      lightboxCaption.textContent = boton.getAttribute("data-" + prefijo + "caption-texto") || imagen.alt;
     }
     if (lightboxLink) {
       var enlace = boton.getAttribute("data-link");
@@ -494,7 +527,7 @@
 
   function abrirLightbox(i) {
     if (!lightbox || lightboxCerrando) return;
-    indice = i;
+    indice = primerasDiapositiva[i] !== undefined ? primerasDiapositiva[i] : i;
     anteriorFoco = document.activeElement;
     mostrarFoto(false);
     lightbox.hidden = false;
@@ -541,13 +574,13 @@
   var next = document.getElementById("lightbox-next");
   if (prev) {
     prev.addEventListener("click", function () {
-      indice = (indice - 1 + galeria.length) % galeria.length;
+      indice = (indice - 1 + diapositivas.length) % diapositivas.length;
       mostrarFoto(true);
     });
   }
   if (next) {
     next.addEventListener("click", function () {
-      indice = (indice + 1) % galeria.length;
+      indice = (indice + 1) % diapositivas.length;
       mostrarFoto(true);
     });
   }
