@@ -303,8 +303,9 @@
   var langCode = document.getElementById("lang-code");
   var flagUk = document.getElementById("flag-uk");
   var flagEs = document.getElementById("flag-es");
-  var progress = document.getElementById("scroll-progress");
+  var progressBar = document.getElementById("scroll-progress");
   var year = document.getElementById("year");
+  var sections = seleccionar("section[id]");
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightbox-img");
   var lightboxCaption = document.getElementById("lightbox-caption");
@@ -393,10 +394,22 @@
     var y = window.scrollY || window.pageYOffset || 0;
     if (header) header.classList.toggle("is-scrolled", y > 40);
 
-    if (progress) {
+    /* Barra de progreso de scroll */
+    if (progressBar) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + "%";
+      progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     }
+
+    /* Resaltar sección visible */
+    sections.forEach(seccion => {
+      const rect = seccion.getBoundingClientRect();
+      const isVisible = rect.top >= 0 && rect.bottom <= window.innerHeight;
+      if (isVisible) {
+        seccion.classList.add('seccion-activa');
+      } else {
+        seccion.classList.remove('seccion-activa');
+      }
+    });
   }
 
   function cerrarMenu() {

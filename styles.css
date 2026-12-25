@@ -35,6 +35,22 @@ html {
   scroll-padding-top: 84px;
 }
 
+/* Barra de progreso de scroll */
+#scroll-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  height: 3px;
+  background: var(--gold-accent);
+  z-index: 1000;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+}
+
+html[data-scroll-progress] #scroll-progress {
+  transform: scaleX(1);
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -593,6 +609,22 @@ body.cursor-claro .cursor-dot {
   margin-bottom: 32px;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.section-head::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--gold-accent);
+  transition: width 0.3s ease;
+}
+
+.section.seccion-activa .section-head::after {
+  width: 100%;
 }
 
 .section-head h2 {
