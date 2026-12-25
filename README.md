@@ -35,7 +35,8 @@ sitemap.xml
 - Solo el fondo de la portada sigue al puntero (`data-parallax`); las fotos destacadas flotan con animación propia.
 - Animaciones con GSAP/ScrollTrigger: portada, revelados al hacer scroll, tarjetas, líneas temporales, galería y clips de imagen, más movimiento ambiental continuo de fondos, orbes y distinción de la banda.
 - Botones magnéticos y tarjetas con inclinación sutil al pasar el ratón.
-- Galería con lightbox y fundido; las historias (viajes en familia, media maratón, lectura y música) aparecen al pinchar, en el pie de la foto; la de lectura incluye el enlace de invitación a Goodreads; navegación con teclado (`Esc` y flechas).
+- Galería con lightbox y fundido; las historias (viajes en familia, media maratón, lectura y música) aparecen al pinchar, en el pie de la foto; la de lectura incluye el enlace de invitación a Goodreads; navegación con teclado (`Esc`, `Tab` con trampa de foco y flechas).
+- Las pastillas de la banda son focables y su explicación se asocia al elemento con `aria-describedby`; `aria-label` de navegación y pie también cambia con el idioma.
 - Si GSAP no carga, se mantiene una versión funcional con `IntersectionObserver`.
 
 ## Secciones
@@ -55,6 +56,6 @@ sitemap.xml
 
 - Las secciones sin contenido real (publicaciones y testimonios) no se muestran.
 - El formulario de contacto no se ha añadido: no hay un servicio de envío configurado. El enlace de email funciona con `mailto:`.
-- `assets/sergioweb.jpeg` (1440×1920, 205 KB) es la versión ligera de la foto inicial de portada, con brillo subido en CSS.
+- `assets/sergioweb.jpeg` (1440×1920, 203 KB) es la versión ligera de la foto inicial de portada, con el sujeto aclarado y el fondo oscurecido mediante máscara suave, más brillo en CSS y un velo radial que protege el centro.
 - Las imágenes de prueba `assets/185701950.jpg` (200×200 px, perfil y galería) y `assets/prueba-musica.svg` están pendientes de sustituir por fotos reales.
 - Se respeta `prefers-reduced-motion`: las animaciones y el cursor decorativo se desactivan si el sistema lo pide.

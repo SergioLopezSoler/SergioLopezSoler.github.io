@@ -10,6 +10,9 @@
       langLabel: "Switch to English",
       langCode: "EN",
       skip: "Saltar al contenido",
+      navAria: "Navegación principal",
+      brandAria: "Volver al inicio",
+      footerNavAria: "Enlaces del pie de página",
       menuOpen: "Abrir menú",
       menuClose: "Cerrar menú",
       navInicio: "Inicio",
@@ -137,6 +140,9 @@
       langLabel: "Switch to Spanish",
       langCode: "ES",
       skip: "Skip to content",
+      navAria: "Main navigation",
+      brandAria: "Back to start",
+      footerNavAria: "Footer links",
       menuOpen: "Open menu",
       menuClose: "Close menu",
       navInicio: "Home",
@@ -294,6 +300,8 @@
   var lightboxClose = document.getElementById("lightbox-close");
   var marquee = document.querySelector(".marquee");
   var tooltip = document.getElementById("skill-tooltip");
+  var tooltipTitulo = document.getElementById("skill-tooltip-title");
+  var tooltipTexto = document.getElementById("skill-tooltip-text");
   var pillActiva = null;
 
   function setMenuLabel(abierto) {
@@ -355,8 +363,8 @@
     if (tooltip && pillActiva) {
       var claveActiva = pillActiva.getAttribute("data-i18n-tip");
       if (claveActiva && typeof dic[claveActiva] === "string") {
-        tooltip.setAttribute("data-titulo", pillActiva.textContent);
-        tooltip.textContent = dic[claveActiva];
+        if (tooltipTitulo) tooltipTitulo.textContent = pillActiva.textContent;
+        if (tooltipTexto) tooltipTexto.textContent = dic[claveActiva];
       }
     }
 
@@ -454,16 +462,23 @@
 
     lightboxImg.src = boton.getAttribute("data-src") || imagen.src;
     lightboxImg.alt = imagen.alt;
+    var ancho = imagen.getAttribute("width");
+    var alto = imagen.getAttribute("height");
+    if (ancho && alto) {
+      lightboxImg.setAttribute("width", ancho);
+      lightboxImg.setAttribute("height", alto);
+    }
     if (lightboxCaption) {
       lightboxCaption.textContent = boton.getAttribute("data-caption-texto") || imagen.alt;
     }
     if (lightboxLink) {
       var enlace = boton.getAttribute("data-link");
       if (enlace) {
-        lightboxLink.href = enlace;
+        lightboxLink.setAttribute("href", enlace);
         lightboxLink.textContent = boton.getAttribute("data-link-texto") || "";
         lightboxLink.hidden = false;
       } else {
+        lightboxLink.removeAttribute("href");
         lightboxLink.hidden = true;
       }
     }
@@ -553,6 +568,23 @@
       return;
     }
     if (!lightbox || lightbox.hidden || lightboxCerrando) return;
+    if (evento.key === "Tab") {
+      var enfocables = seleccionar("button, a[href]", lightbox).filter(function (el) {
+        return !el.hidden && el.getClientRects().length > 0;
+      });
+      if (enfocables.length > 0) {
+        var primero = enfocables[0];
+        var ultimo = enfocables[enfocables.length - 1];
+        if (evento.shiftKey && document.activeElement === primero) {
+          evento.preventDefault();
+          ultimo.focus();
+        } else if (!evento.shiftKey && document.activeElement === ultimo) {
+          evento.preventDefault();
+          primero.focus();
+        }
+      }
+      return;
+    }
     if (evento.key === "ArrowRight" && next) next.click();
     if (evento.key === "ArrowLeft" && prev) prev.click();
   });
@@ -807,8 +839,8 @@
     if (typeof texto !== "string") return;
 
     pillActiva = pill;
-    tooltip.setAttribute("data-titulo", pill.textContent);
-    tooltip.textContent = texto;
+    if (tooltipTitulo) tooltipTitulo.textContent = pill.textContent;
+    if (tooltipTexto) tooltipTexto.textContent = texto;
     tooltip.hidden = false;
 
     var rect = pill.getBoundingClientRect();
@@ -827,10 +859,12 @@
 
   if (marquee && tooltip) {
     marquee.addEventListener("pointerover", function (evento) {
+      if (evento.pointerType && evento.pointerType !== "mouse") return;
       var pill = evento.target && evento.target.closest ? evento.target.closest(".marquee-pill") : null;
       if (pill && pill !== pillActiva) mostrarTooltip(pill);
     });
     marquee.addEventListener("pointerout", function (evento) {
+      if (evento.pointerType && evento.pointerType !== "mouse") return;
       var pill = evento.target && evento.target.closest ? evento.target.closest(".marquee-pill") : null;
       if (!pill) return;
       var siguiente = evento.relatedTarget && evento.relatedTarget.closest ? evento.relatedTarget.closest(".marquee-pill") : null;
