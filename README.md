@@ -13,7 +13,8 @@ script.js                   # Traducción, menú, scroll, GSAP, cursor, parallax
 vendor/gsap.min.js          # GSAP 3.15.1 (local)
 vendor/ScrollTrigger.min.js # ScrollTrigger 3.15.1 (local)
 favicon.svg
-assets/185701950.jpg        # Imagen usada en portada, perfil y galería
+assets/sergioweb.jpeg       # Imagen inicial de portada y vista previa (og:image)
+assets/185701950.jpg        # Imagen usada en perfil y galería
 assets/portada3.jpeg        # Portada del canal de YouTube (Portfolio)
 assets/prueba-musica.svg    # Imagen de prueba del apartado de música
 assets/unicalendarfotoejemplo.jpeg # Fondo translúcido de UniCalendar
@@ -54,5 +55,5 @@ sitemap.xml
 
 - Las secciones sin contenido real (publicaciones y testimonios) no se muestran.
 - El formulario de contacto no se ha añadido: no hay un servicio de envío configurado. El enlace de email funciona con `mailto:`.
-- Las imágenes de prueba `assets/185701950.jpg` (200×200 px) y `assets/prueba-musica.svg` están pendientes de sustituir por fotos reales.
+- Las imágenes de prueba `assets/185701950.jpg` (200×200 px, perfil y galería) y `assets/prueba-musica.svg` están pendientes de sustituir por fotos reales; `assets/sergioweb.jpeg` es la foto inicial de portada.
 - Se respeta `prefers-reduced-motion`: las animaciones y el cursor decorativo se desactivan si el sistema lo pide.

@@ -1397,8 +1397,8 @@ body.cursor-claro .cursor-dot {
 }
 
 @keyframes derivaFondo {
-  from { background-position: 50% 50%; }
-  to { background-position: 56% 44%; }
+  from { background-position: 50% 28%; }
+  to { background-position: 56% 22%; }
 }
 
 @keyframes flotar1 {
