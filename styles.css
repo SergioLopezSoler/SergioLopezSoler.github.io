@@ -1105,6 +1105,33 @@ body.cursor-claro .cursor-dot {
   height: 17px;
 }
 
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.gallery-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery-dot.is-active {
+  background: var(--gold-light);
+}
+
+.gallery-dot:hover,
+.gallery-dot:focus-visible {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
 .interest-card {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
