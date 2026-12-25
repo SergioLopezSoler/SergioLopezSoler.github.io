@@ -28,7 +28,6 @@
       heroBtn2: "Contactar",
       aboutEyebrow: "01 / Quien soy",
       aboutTitle: "Un poco sobre mí",
-      aboutAlt: "Fotografía personal de Sergio López Soler",
       aboutP1: "Soy Sergio, estudiante de Grado en Ingeniería Informática en la Universidad de Almería, actualmente en segundo curso. Me interesa la ingeniería del software y los sistemas informáticos; en la carrera he trabajado con Java, C, SQL, UML y Git.",
       aboutP2: "Ahora estoy consolidando los contenidos de segundo curso y manteniendo UniCalendar, mi primer proyecto personal: una herramienta para organizar asignaturas, horarios, horas de estudio y metas, publicada en GitHub bajo licencia MIT.",
       factLocation: "Ubicación",
@@ -71,7 +70,7 @@
       skillsEyebrow: "04 / Lo que sé hacer",
       skillsTitle: "Lo que sé hacer",
       skillCat1: "Conocimientos técnicos",
-      skillCat1Desc: "Lenguajes, modelado y bases de los sistemas.",
+      skillCat1Desc: "Programación, modelado y fundamentos de sistemas.",
       skillCat2: "Herramientas y software",
       skillCat2Desc: "Entornos y herramientas que uso habitualmente.",
       skillCat3: "Práctica de la carrera",
@@ -106,13 +105,14 @@
       gallery2: "Abrir fotografía de media maratón",
       gallery3: "Abrir fotografía de lectura",
       gallery4: "Abrir imagen de música",
+      gallery5: "Abrir fotografía del Camino de Santiago",
       galleryAlt1: "Viajes en familia",
       galleryAlt2: "Media maratón",
       galleryAlt3: "Lectura",
       galleryAlt4: "Música",
+      galleryAlt5: "Camino de Santiago, 300 km",
       galleryCap1: "Viajes en familia\nMi familia me ha hecho ser quien soy. Viajar juntos nos da momentos de calidad: desconectar, conocer lugares nuevos y llevarme historias que se quedan para siempre.",
-      caminoAlt: "Camino de Santiago, 300 km",
-      caminoCaption: "Camino de Santiago · 300 km\nOtro viaje que se queda conmigo: recorrer 300 kilómetros del Camino de Santiago.",
+      galleryCap5: "Camino de Santiago · 300 km\nOtro viaje que se queda conmigo: recorrer 300 kilómetros del Camino de Santiago.",
       galleryCap2: "Media maratón\nUno de mis retos deportivos más especiales: correr una media maratón. Entrenar, sostener el ritmo y cruzar la meta me enseñó que la constancia pesa más que la velocidad.",
       galleryCap3: "Lectura\nUn hábito que estoy intentando recuperar. Siempre he sido más de letras que de números; la informática me ha sorprendido siendo una ingeniería lógica. Tengo cuenta en Goodreads: si quieres, añádeme con la invitación de abajo.",
       goodreadsInvite: "Añádeme en Goodreads",
@@ -165,7 +165,6 @@
       heroBtn2: "Get in touch",
       aboutEyebrow: "01 / Who I am",
       aboutTitle: "A little about me",
-      aboutAlt: "Personal photograph of Sergio López Soler",
       aboutP1: "I'm Sergio, a Computer Engineering undergraduate at the University of Almería, currently in my second year. I'm interested in software engineering and computer systems; during my degree I have worked with Java, C, SQL, UML and Git.",
       aboutP2: "Right now I'm consolidating my second-year coursework and maintaining UniCalendar, my first personal project: a tool to organise subjects, schedules, study hours and goals, published on GitHub under the MIT licence.",
       factLocation: "Location",
@@ -208,7 +207,7 @@
       skillsEyebrow: "04 / What I can do",
       skillsTitle: "What I can do",
       skillCat1: "Technical knowledge",
-      skillCat1Desc: "Languages, modelling and systems fundamentals.",
+      skillCat1Desc: "Programming, modelling and systems fundamentals.",
       skillCat2: "Tools and software",
       skillCat2Desc: "Environments and tools I use regularly.",
       skillCat3: "Coursework practice",
@@ -243,13 +242,14 @@
       gallery2: "Open half marathon photo",
       gallery3: "Open reading photo",
       gallery4: "Open music image",
+      gallery5: "Open Camino de Santiago photo",
       galleryAlt1: "Family trips",
       galleryAlt2: "Half marathon",
       galleryAlt3: "Reading",
       galleryAlt4: "Music",
+      galleryAlt5: "Camino de Santiago, 300 km",
       galleryCap1: "Family trips\nMy family has made me who I am. Travelling together gives us quality time: switching off, discovering new places and bringing home stories that stay with me.",
-      caminoAlt: "Camino de Santiago, 300 km",
-      caminoCaption: "Camino de Santiago · 300 km\nAnother journey I keep with me: walking 300 kilometres of the Camino de Santiago.",
+      galleryCap5: "Camino de Santiago · 300 km\nAnother journey I keep with me: walking 300 kilometres of the Camino de Santiago.",
       galleryCap2: "Half marathon\nOne of my most meaningful sporting challenges: running a half marathon. Training, holding the pace and crossing the finish line taught me that consistency matters more than speed.",
       galleryCap3: "Reading\nA habit I'm trying to pick back up. I've always been more into words than numbers; computer science surprised me as a logical kind of engineering. I'm on Goodreads: feel free to add me with the invite link below.",
       goodreadsInvite: "Add me on Goodreads",
@@ -354,16 +354,6 @@
     seleccionar("[data-i18n-link-label]").forEach(function (elemento) {
       var valor = dic[elemento.getAttribute("data-i18n-link-label")];
       if (typeof valor === "string") elemento.setAttribute("data-link-texto", valor);
-    });
-
-    seleccionar("[data-i18n-sub-alt]").forEach(function (elemento) {
-      var valor = dic[elemento.getAttribute("data-i18n-sub-alt")];
-      if (typeof valor === "string") elemento.setAttribute("data-sub-alt", valor);
-    });
-
-    seleccionar("[data-i18n-sub-caption]").forEach(function (elemento) {
-      var valor = dic[elemento.getAttribute("data-i18n-sub-caption")];
-      if (typeof valor === "string") elemento.setAttribute("data-sub-caption-texto", valor);
     });
 
     var metaDesc = document.querySelector('meta[name="description"]');
@@ -474,35 +464,26 @@
   /* El contenido es visible por defecto; las animaciones son un extra. */
 
   var galeria = seleccionar(".gallery-item");
-  var diapositivas = [];
-  var primerasDiapositiva = [];
-  galeria.forEach(function (boton, i) {
-    primerasDiapositiva[i] = diapositivas.length;
-    diapositivas.push({ boton: boton, sub: false });
-    if (boton.hasAttribute("data-sub-src")) diapositivas.push({ boton: boton, sub: true });
-  });
   var indice = 0;
   var anteriorFoco = null;
   var lightboxCerrando = false;
 
   function mostrarFoto(animar) {
-    if (!lightboxImg || diapositivas.length === 0) return;
-    var actual = diapositivas[indice];
-    var boton = actual.boton;
+    if (!lightboxImg || galeria.length === 0) return;
+    var boton = galeria[indice];
     var imagen = boton.querySelector("img");
     if (!imagen) return;
-    var prefijo = actual.sub ? "sub-" : "";
 
-    lightboxImg.src = boton.getAttribute("data-" + prefijo + "src") || imagen.src;
-    lightboxImg.alt = boton.getAttribute("data-" + prefijo + "alt") || imagen.alt;
-    var ancho = boton.getAttribute("data-" + prefijo + "width") || imagen.getAttribute("width");
-    var alto = boton.getAttribute("data-" + prefijo + "height") || imagen.getAttribute("height");
+    lightboxImg.src = boton.getAttribute("data-src") || imagen.src;
+    lightboxImg.alt = imagen.alt;
+    var ancho = imagen.getAttribute("width");
+    var alto = imagen.getAttribute("height");
     if (ancho && alto) {
       lightboxImg.setAttribute("width", ancho);
       lightboxImg.setAttribute("height", alto);
     }
     if (lightboxCaption) {
-      lightboxCaption.textContent = boton.getAttribute("data-" + prefijo + "caption-texto") || imagen.alt;
+      lightboxCaption.textContent = boton.getAttribute("data-caption-texto") || imagen.alt;
     }
     if (lightboxLink) {
       var enlace = boton.getAttribute("data-link");
@@ -527,7 +508,7 @@
 
   function abrirLightbox(i) {
     if (!lightbox || lightboxCerrando) return;
-    indice = primerasDiapositiva[i] !== undefined ? primerasDiapositiva[i] : i;
+    indice = i;
     anteriorFoco = document.activeElement;
     mostrarFoto(false);
     lightbox.hidden = false;
@@ -574,13 +555,13 @@
   var next = document.getElementById("lightbox-next");
   if (prev) {
     prev.addEventListener("click", function () {
-      indice = (indice - 1 + diapositivas.length) % diapositivas.length;
+      indice = (indice - 1 + galeria.length) % galeria.length;
       mostrarFoto(true);
     });
   }
   if (next) {
     next.addEventListener("click", function () {
-      indice = (indice + 1) % diapositivas.length;
+      indice = (indice + 1) % galeria.length;
       mostrarFoto(true);
     });
   }
@@ -756,7 +737,7 @@
       );
     });
 
-    seleccionar(".about-media, .project-media, .interest-media").forEach(function (media) {
+    seleccionar(".project-media, .interest-media").forEach(function (media) {
       gsap.fromTo(media,
         { clipPath: "inset(0 0 100% 0)" },
         {
@@ -838,7 +819,7 @@
     }
 
     function asegurarVisibilidad() {
-      seleccionar(".linea-titulo > span, .hero-subtitle, .hero-actions .btn, .section-head > *, .grid-3 > *, .contact-links > *, .timeline > *, .about-media, .project-media, .interest-media, .project-body > *, .interest-copy > *, .gallery > *").forEach(function (el) {
+      seleccionar(".linea-titulo > span, .hero-subtitle, .hero-actions .btn, .section-head > *, .grid-3 > *, .contact-links > *, .timeline > *, .project-media, .interest-media, .project-body > *, .interest-copy > *, .gallery > *").forEach(function (el) {
         var estilo = window.getComputedStyle(el);
         if (parseFloat(estilo.opacity) < 0.05) {
           gsap.set(el, { clearProps: "all" });

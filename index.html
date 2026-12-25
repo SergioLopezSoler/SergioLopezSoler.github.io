@@ -112,28 +112,23 @@
         <h2 id="sobre-mi-titulo" data-i18n="aboutTitle">Un poco sobre mí</h2>
       </div>
 
-      <div class="about-grid">
-        <figure class="about-media">
-          <img src="assets/perfil.jpg" width="1200" height="1600" alt="Fotografía personal de Sergio López Soler" data-i18n-alt="aboutAlt" loading="lazy">
-        </figure>
+      <div class="about-copy">
+        <p data-i18n="aboutP1">Soy Sergio, estudiante de Grado en Ingeniería Informática en la Universidad de Almería, actualmente en segundo curso. Me interesa la ingeniería del software y los sistemas informáticos; en la carrera he trabajado con Java, C, SQL, UML y Git.</p>
+        <p data-i18n="aboutP2">Ahora estoy consolidando los contenidos de segundo curso y manteniendo UniCalendar, mi primer proyecto personal: una herramienta para organizar asignaturas, horarios, horas de estudio y metas, publicada en GitHub bajo licencia MIT.</p>
 
-        <div class="about-copy">
-          <p data-i18n="aboutP1">Soy Sergio, estudiante de Grado en Ingeniería Informática en la Universidad de Almería, actualmente en segundo curso. Me interesa la ingeniería del software y los sistemas informáticos; en la carrera he trabajado con Java, C, SQL, UML y Git.</p>
-          <p data-i18n="aboutP2">Ahora estoy consolidando los contenidos de segundo curso y manteniendo UniCalendar, mi primer proyecto personal: una herramienta para organizar asignaturas, horarios, horas de estudio y metas, publicada en GitHub bajo licencia MIT.</p>
-
-          <dl class="about-facts">
-            <div><dt data-i18n="factLocation">Ubicación</dt><dd data-i18n="factLocationVal">Almería, España</dd></div>
-            <div><dt data-i18n="factOccupation">Ocupación</dt><dd data-i18n="factOccupationVal">Estudiante de Grado</dd></div>
-            <div><dt data-i18n="factEducation">Formación</dt><dd data-i18n="factEducationVal">Ingeniería Informática · UAL</dd></div>
-            <div><dt data-i18n="factFocus">Interés principal</dt><dd data-i18n="factFocusVal">Software y sistemas</dd></div>
-            <div><dt data-i18n="factStatus">Estado</dt><dd data-i18n="factStatusVal">Trabajando en nuevos proyectos</dd></div>
-          </dl>
-        </div>
+        <dl class="about-facts">
+          <div><dt data-i18n="factLocation">Ubicación</dt><dd data-i18n="factLocationVal">Almería, España</dd></div>
+          <div><dt data-i18n="factOccupation">Ocupación</dt><dd data-i18n="factOccupationVal">Estudiante de Grado</dd></div>
+          <div><dt data-i18n="factEducation">Formación</dt><dd data-i18n="factEducationVal">Ingeniería Informática · UAL</dd></div>
+          <div><dt data-i18n="factFocus">Interés principal</dt><dd data-i18n="factFocusVal">Software y sistemas</dd></div>
+          <div><dt data-i18n="factStatus">Estado</dt><dd data-i18n="factStatusVal">Trabajando en nuevos proyectos</dd></div>
+        </dl>
       </div>
     </section>
 
+    <p class="marquee-hint container" data-i18n="marqueeHint">Coloque el cursor sobre una habilidad para ampliarla</p>
+
     <section class="marquee" aria-label="Habilidades y tecnologías principales" data-i18n-aria="marqueeLabel">
-      <p class="marquee-hint container" data-i18n="marqueeHint">Coloque el cursor sobre una habilidad para ampliarla</p>
       <div class="marquee-track">
         <div class="marquee-group">
           <span class="marquee-pill" data-i18n-tip="tipJava" tabindex="0" aria-describedby="skill-tooltip">Java</span><span class="marquee-pill" data-i18n-tip="tipC" tabindex="0" aria-describedby="skill-tooltip">C</span><span class="marquee-pill" data-i18n-tip="tipSQL" tabindex="0" aria-describedby="skill-tooltip">SQL</span>
@@ -171,11 +166,12 @@
         </div>
 
         <div class="education-cert">
-          <article class="card achievement-card achievement-card-c1">
-            <span class="achievement-bg" aria-hidden="true"></span>
-            <svg class="icon icon-large" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-            <h3 data-i18n="eduTitle2">Inglés C1 · Cambridge</h3>
-            <p data-i18n="eduDesc2">Certificate in Advanced English (CAE).</p>
+          <article class="card achievement-card-c1">
+            <span class="achievement-flag" aria-hidden="true"></span>
+            <div>
+              <h3 data-i18n="eduTitle2">Inglés C1 · Cambridge</h3>
+              <p data-i18n="eduDesc2">Certificate in Advanced English (CAE).</p>
+            </div>
           </article>
         </div>
       </div>
@@ -207,7 +203,7 @@
         <article class="card skill-card">
           <svg class="icon icon-large" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
           <h3 data-i18n="skillCat1">Conocimientos técnicos</h3>
-          <p data-i18n="skillCat1Desc">Lenguajes, modelado y bases de los sistemas.</p>
+          <p data-i18n="skillCat1Desc">Programación, modelado y fundamentos de sistemas.</p>
           <div class="tags">
             <span class="tag">Java</span><span class="tag">C</span><span class="tag">SQL</span>
             <span class="tag" data-i18n="sEDA">Estructuras de Datos y Algoritmos</span><span class="tag" data-i18n="sDB">Bases de Datos</span><span class="tag" data-i18n="sOS">Sistemas Operativos</span>
@@ -311,8 +307,14 @@
         </div>
 
         <div class="gallery" id="galeria">
-          <button class="gallery-item gallery-item-wide" type="button" data-src="assets/viaje.jpg" data-i18n-aria="gallery1" data-i18n-caption="galleryCap1" data-sub-src="assets/camino-santiago.jpg" data-sub-width="1600" data-sub-height="1186" data-i18n-sub-alt="caminoAlt" data-i18n-sub-caption="caminoCaption" aria-label="Abrir fotografía de viajes en familia">
+          <button class="gallery-item gallery-item-wide" type="button" data-src="assets/viaje.jpg" data-i18n-aria="gallery1" data-i18n-caption="galleryCap1" aria-label="Abrir fotografía de viajes en familia">
             <img src="assets/viaje.jpg" width="1600" height="1200" alt="Viajes en familia" data-i18n-alt="galleryAlt1" loading="lazy">
+            <span class="gallery-theme" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M2 16 22 6l-6 14-3-6-7-2Z"/></svg>
+            </span>
+          </button>
+          <button class="gallery-item gallery-item-wide" type="button" data-src="assets/camino-santiago.jpg" data-i18n-aria="gallery5" data-i18n-caption="galleryCap5" aria-label="Abrir fotografía del Camino de Santiago">
+            <img src="assets/camino-santiago.jpg" width="1600" height="1186" alt="Camino de Santiago, 300 km" data-i18n-alt="galleryAlt5" loading="lazy">
             <span class="gallery-theme" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24"><path d="M2 16 22 6l-6 14-3-6-7-2Z"/></svg>
             </span>
@@ -369,37 +371,22 @@
 
       <div class="contact-links">
         <a class="contact-card contact-card-gmail" href="mailto:lopezsolersergio@gmail.com">
-          <span class="contact-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3.5 7.5v11" stroke="#4285F4" stroke-width="3.2"/><path d="M20.5 7.5v11" stroke="#34A853" stroke-width="3.2"/><path d="m3.5 7.5 8.5 6.2" stroke="#EA4335" stroke-width="3.2" stroke-linejoin="round"/><path d="m20.5 7.5-8.5 6.2" stroke="#FBBC04" stroke-width="3.2" stroke-linejoin="round"/></svg>
-          </span>
           <span class="contact-label">Email</span>
           <span class="contact-value">lopezsolersergio@gmail.com</span>
         </a>
         <a class="contact-card contact-card-linkedin" href="https://www.linkedin.com/in/sergio-l%C3%B3pez-soler-7a876226b/" target="_blank" rel="noopener noreferrer">
-          <span class="contact-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="#fff"><rect x="3.5" y="8.5" width="3.4" height="12" rx="0.6"/><circle cx="5.2" cy="5.2" r="1.9"/><path d="M9.5 8.5h3.3v1.6c.6-1.1 1.9-1.9 3.5-1.9 2.7 0 4.2 1.8 4.2 4.9v7.4h-3.4v-6.1c0-1.5-.6-2.4-1.9-2.4-1.4 0-2.2 1-2.2 2.4v6.1H9.5v-12Z"/></svg>
-          </span>
           <span class="contact-label">LinkedIn</span>
           <span class="contact-value">sergio-lópez-soler</span>
         </a>
         <a class="contact-card contact-card-github" href="https://github.com/SergioLopezSoler" target="_blank" rel="noopener noreferrer">
-          <span class="contact-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.56 22.3 24 17.8 24 12.5 24 5.87 18.63.5 12 .5Z"/></svg>
-          </span>
           <span class="contact-label">GitHub</span>
           <span class="contact-value">@SergioLopezSoler</span>
         </a>
         <a class="contact-card contact-card-instagram" href="https://www.instagram.com/sergioolpz7/" target="_blank" rel="noopener noreferrer">
-          <span class="contact-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg>
-          </span>
           <span class="contact-label">Instagram</span>
           <span class="contact-value">@sergioolpz7</span>
         </a>
         <a class="contact-card contact-card-youtube" href="https://www.youtube.com/@podcastinformatica" target="_blank" rel="noopener noreferrer">
-          <span class="contact-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .6 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.3.5 9.3.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
-          </span>
           <span class="contact-label">YouTube</span>
           <span class="contact-value">@podcastinformatica</span>
         </a>
