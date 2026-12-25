@@ -41,7 +41,7 @@ sitemap.xml
 ## Secciones
 
 - Inicio: portada ligera con imagen de fondo, degradado y dos acciones.
-- 01 Quien soy: biografía, pasión por el software, ubicación, estado y datos destacados.
+- 01 Quien soy: dos párrafos concretos y datos destacados.
 - Pasarela de habilidades: banda animada entre Quien soy y Mi formación, con pastillas grandes y ventanita explicativa al pasar el cursor.
 - 02 Mi formación: grado e inglés C1 de Cambridge.
 - 03 Mi trayectoria: experiencia de verano de 2025.
@@ -55,5 +55,6 @@ sitemap.xml
 
 - Las secciones sin contenido real (publicaciones y testimonios) no se muestran.
 - El formulario de contacto no se ha añadido: no hay un servicio de envío configurado. El enlace de email funciona con `mailto:`.
-- Las imágenes de prueba `assets/185701950.jpg` (200×200 px, perfil y galería) y `assets/prueba-musica.svg` están pendientes de sustituir por fotos reales; `assets/sergioweb.jpeg` es la foto inicial de portada.
+- `assets/sergioweb.jpeg` (1440×1920, 205 KB) es la versión ligera de la foto inicial de portada, con brillo subido en CSS.
+- Las imágenes de prueba `assets/185701950.jpg` (200×200 px, perfil y galería) y `assets/prueba-musica.svg` están pendientes de sustituir por fotos reales.
 - Se respeta `prefers-reduced-motion`: las animaciones y el cursor decorativo se desactivan si el sistema lo pide.
