@@ -313,12 +313,6 @@
               <svg class="icon" viewBox="0 0 24 24"><path d="M2 16 22 6l-6 14-3-6-7-2Z"/></svg>
             </span>
           </button>
-          <button class="gallery-item gallery-item-wide" type="button" data-src="assets/camino-santiago.jpg" data-i18n-aria="gallery5" data-i18n-caption="galleryCap5" aria-label="Abrir fotografía del Camino de Santiago">
-            <img src="assets/camino-santiago.jpg" width="1600" height="1186" alt="Camino de Santiago, 300 km" data-i18n-alt="galleryAlt5" loading="lazy">
-            <span class="gallery-theme" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M2 16 22 6l-6 14-3-6-7-2Z"/></svg>
-            </span>
-          </button>
           <button class="gallery-item" type="button" data-src="assets/185701950.jpg" data-i18n-aria="gallery2" data-i18n-caption="galleryCap2" aria-label="Abrir fotografía de media maratón">
             <img src="assets/185701950.jpg" width="200" height="200" alt="Media maratón" data-i18n-alt="galleryAlt2" loading="lazy">
             <span class="gallery-theme" aria-hidden="true">
@@ -342,11 +336,14 @@
         <article class="interest-card interest-card-chess">
           <div class="interest-media interest-media-chess">
             <div class="chess-board-bg" aria-hidden="true"></div>
-            <div class="chess-photos">
-              <img src="assets/ajedrez-pequeno-1.jpg" width="900" height="1600" alt="Torneo de ajedrez de pequeño" data-i18n-alt="chessPhoto1" loading="lazy">
-              <div class="chess-photos-side">
-                <img src="assets/ajedrez-pequeno-2.jpg" width="878" height="1561" alt="Otro torneo de ajedrez de pequeño" data-i18n-alt="chessPhoto2" loading="lazy">
-                <img src="assets/ajedrez-instituto.jpg" width="771" height="581" alt="Ajedrez en el instituto" data-i18n-alt="chessPhoto3" loading="lazy">
+            <div class="chess-slider" role="group" data-i18n-aria="chessSliderAria" aria-label="Fotos de ajedrez">
+              <div class="chess-viewport">
+                <img class="chess-slide is-active" src="assets/ajedrez-pequeno-1.jpg" width="900" height="1600" alt="Torneo de ajedrez de pequeño" data-i18n-alt="chessPhoto1" loading="lazy">
+                <img class="chess-slide" src="assets/ajedrez-instituto.jpg" width="771" height="581" alt="Ajedrez en el instituto" data-i18n-alt="chessPhoto2" aria-hidden="true" loading="lazy">
+              </div>
+              <div class="chess-dots">
+                <button class="chess-dot is-active" type="button" data-i18n-aria="chessDot1" aria-label="Ver torneo de ajedrez de pequeño" aria-pressed="true"></button>
+                <button class="chess-dot" type="button" data-i18n-aria="chessDot2" aria-label="Ver ajedrez en el instituto" aria-pressed="false"></button>
               </div>
             </div>
           </div>

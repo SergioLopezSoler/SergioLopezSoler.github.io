@@ -105,23 +105,22 @@
       gallery2: "Abrir fotografía de media maratón",
       gallery3: "Abrir fotografía de lectura",
       gallery4: "Abrir imagen de música",
-      gallery5: "Abrir fotografía del Camino de Santiago",
       galleryAlt1: "Viajes en familia",
       galleryAlt2: "Media maratón",
       galleryAlt3: "Lectura",
       galleryAlt4: "Música",
-      galleryAlt5: "Camino de Santiago, 300 km",
       galleryCap1: "Viajes en familia\nMi familia me ha hecho ser quien soy. Viajar juntos nos da momentos de calidad: desconectar, conocer lugares nuevos y llevarme historias que se quedan para siempre.",
-      galleryCap5: "Camino de Santiago · 300 km\nOtro viaje que se queda conmigo: recorrer 300 kilómetros del Camino de Santiago.",
       galleryCap2: "Media maratón\nUno de mis retos deportivos más especiales: correr una media maratón. Entrenar, sostener el ritmo y cruzar la meta me enseñó que la constancia pesa más que la velocidad.",
       galleryCap3: "Lectura\nUn hábito que estoy intentando recuperar. Siempre he sido más de letras que de números; la informática me ha sorprendido siendo una ingeniería lógica. Tengo cuenta en Goodreads: si quieres, añádeme con la invitación de abajo.",
       goodreadsInvite: "Añádeme en Goodreads",
       galleryCap4: "Música\nHábito perdido por la falta de tiempo y la distancia cuando empecé la carrera. Era trompeta en dos bandas de música al mismo tiempo, Turre y Mojácar.",
       interestAlt: "Afición: ajedrez",
       chessLabel: "Ajedrez",
+      chessSliderAria: "Fotos de ajedrez",
       chessPhoto1: "Torneo de ajedrez de pequeño",
-      chessPhoto2: "Otro torneo de ajedrez de pequeño",
-      chessPhoto3: "Ajedrez en el instituto",
+      chessPhoto2: "Ajedrez en el instituto",
+      chessDot1: "Ver torneo de ajedrez de pequeño",
+      chessDot2: "Ver ajedrez en el instituto",
       interestTitle: "Fundado el Club Ingeniería Informática Almería",
       interestDesc: "Juego al ajedrez desde pequeño y en el instituto gané torneos; ese hobby me acompañó hasta la universidad y acabó convirtiéndose en el Club Ingeniería Informática Almería. Empezó como un juego entre amigos, pero nos sirvió para conocer a personas con nuestros mismos intereses y metas. También subimos Elo, pero me quedo con los ratos y la comunidad que construimos.",
       chessLink: "Visitar el club",
@@ -242,23 +241,22 @@
       gallery2: "Open half marathon photo",
       gallery3: "Open reading photo",
       gallery4: "Open music image",
-      gallery5: "Open Camino de Santiago photo",
       galleryAlt1: "Family trips",
       galleryAlt2: "Half marathon",
       galleryAlt3: "Reading",
       galleryAlt4: "Music",
-      galleryAlt5: "Camino de Santiago, 300 km",
       galleryCap1: "Family trips\nMy family has made me who I am. Travelling together gives us quality time: switching off, discovering new places and bringing home stories that stay with me.",
-      galleryCap5: "Camino de Santiago · 300 km\nAnother journey I keep with me: walking 300 kilometres of the Camino de Santiago.",
       galleryCap2: "Half marathon\nOne of my most meaningful sporting challenges: running a half marathon. Training, holding the pace and crossing the finish line taught me that consistency matters more than speed.",
       galleryCap3: "Reading\nA habit I'm trying to pick back up. I've always been more into words than numbers; computer science surprised me as a logical kind of engineering. I'm on Goodreads: feel free to add me with the invite link below.",
       goodreadsInvite: "Add me on Goodreads",
       galleryCap4: "Music\nA habit I lost to lack of time and distance when I started university. I played trumpet in two bands at the same time, in Turre and Mojácar.",
       interestAlt: "Interest: chess",
       chessLabel: "Chess",
+      chessSliderAria: "Chess photos",
       chessPhoto1: "Chess tournament when I was a child",
-      chessPhoto2: "Another childhood chess tournament",
-      chessPhoto3: "Chess at secondary school",
+      chessPhoto2: "Chess at secondary school",
+      chessDot1: "Show childhood chess tournament",
+      chessDot2: "Show secondary school chess",
       interestTitle: "Founded Club Ingeniería Informática Almería",
       interestDesc: "I've played chess since I was a child and won tournaments at secondary school; the hobby followed me to university and eventually became Club Ingeniería Informática Almería. It started as a game between friends, and it helped us meet people who share our interests and goals. We climbed the Elo ladder too, but what I keep are the good times and the community we built.",
       chessLink: "Visit the club",
@@ -898,6 +896,53 @@
     });
     window.addEventListener("scroll", ocultarTooltip, { passive: true });
     window.addEventListener("resize", ocultarTooltip);
+  }
+
+  var chessSlider = document.querySelector(".chess-slider");
+  if (chessSlider) {
+    var chessSlides = seleccionar(".chess-slide", chessSlider);
+    var chessDots = seleccionar(".chess-dot", chessSlider);
+    var chessIndice = 0;
+    var chessTemporizador = null;
+
+    function mostrarChess(i) {
+      chessIndice = (i + chessSlides.length) % chessSlides.length;
+      chessSlides.forEach(function (slide, n) {
+        slide.classList.toggle("is-active", n === chessIndice);
+        slide.setAttribute("aria-hidden", String(n !== chessIndice));
+      });
+      chessDots.forEach(function (dot, n) {
+        dot.classList.toggle("is-active", n === chessIndice);
+        dot.setAttribute("aria-pressed", String(n === chessIndice));
+      });
+    }
+
+    function reiniciarChess() {
+      if (chessTemporizador) window.clearInterval(chessTemporizador);
+      chessTemporizador = null;
+      if (reduceMotion || chessSlides.length < 2 || document.hidden) return;
+      chessTemporizador = window.setInterval(function () {
+        mostrarChess(chessIndice + 1);
+      }, 4500);
+    }
+
+    chessDots.forEach(function (dot, n) {
+      dot.addEventListener("click", function () {
+        mostrarChess(n);
+        reiniciarChess();
+      });
+    });
+    chessSlider.addEventListener("mouseenter", function () {
+      if (chessTemporizador) window.clearInterval(chessTemporizador);
+    });
+    chessSlider.addEventListener("mouseleave", reiniciarChess);
+    chessSlider.addEventListener("focusin", function () {
+      if (chessTemporizador) window.clearInterval(chessTemporizador);
+    });
+    chessSlider.addEventListener("focusout", reiniciarChess);
+    document.addEventListener("visibilitychange", reiniciarChess);
+    mostrarChess(0);
+    reiniciarChess();
   }
 
   iniciarAnimaciones();
