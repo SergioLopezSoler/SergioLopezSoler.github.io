@@ -547,20 +547,6 @@
     boton.addEventListener("click", function () { abrirLightbox(i); });
   });
 
-  var dots = seleccionar(".gallery-dot");
-  dots.forEach(function (dot, i) {
-    dot.addEventListener("click", function () {
-      indice = i;
-      mostrarFoto(true);
-      // Update active dot
-      dots.forEach(function (d) { d.classList.remove("is-active"); });
-      dot.classList.add("is-active");
-    });
-  });
-
-  // Initialize active dot
-  if (dots.length > 0) dots[0].classList.add("is-active");
-
   if (lightboxClose) lightboxClose.addEventListener("click", cerrarLightbox);
 
   var prev = document.getElementById("lightbox-prev");
